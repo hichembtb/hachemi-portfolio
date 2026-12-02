@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { projects } from "@/data/projects";
-import { ProjectCard } from "@/components/projects/ProjectCard";
+import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { ArrowRight, Layers } from "lucide-react";
@@ -12,17 +12,14 @@ export const FeaturedProjects: React.FC = () => {
 
   const categories = ["All", "Mobile App", "Enterprise", "Open Source"];
 
-  const { featuredList, standardList } = useMemo(() => {
-    const list =
+  const filteredProjects = useMemo(
+    () =>
       selectedCategory === "All"
         ? projects
-        : projects.filter((p) => p.category === selectedCategory);
-
-    const featured = list.filter((p) => p.featured);
-    const standard = list.filter((p) => !p.featured);
-
-    return { featuredList: featured, standardList: standard };
-  }, [selectedCategory]);
+        : projects.filter((p) => p.category === selectedCategory),
+    [selectedCategory]
+  );
+  const hasFeatured = filteredProjects.some((p) => p.featured);
 
   return (
     <section className="py-20 relative">
@@ -56,45 +53,24 @@ export const FeaturedProjects: React.FC = () => {
           </div>
         </div>
 
-        {/* Featured Projects Highlight (YasHome & POPO) */}
-        {featuredList.length > 0 && (
-          <div className="space-y-8 mb-16">
-            {featuredList.map((project) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                featuredLayout={true}
-              />
-            ))}
-          </div>
-        )}
-
-        {/* More Projects Section */}
-        {standardList.length > 0 && (
-          <div className="space-y-6">
-            {featuredList.length > 0 && (
-              <div className="flex items-center justify-between pt-8 border-t border-white/[0.08] mb-6">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-sky-400" />
-                    <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                      More Projects & Applications
-                    </h3>
-                  </div>
-                  <p className="text-xs sm:text-sm text-gray-400 mt-1">
-                    Enterprise tools, academic prototypes, and open-source applications.
-                  </p>
+        <ProjectShowcase
+          projects={filteredProjects}
+          moreHeader={
+            hasFeatured && (
+              <div className="pt-8 border-t border-white/[0.08]">
+                <div className="flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-sky-400" />
+                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                    More Projects & Applications
+                  </h3>
                 </div>
+                <p className="text-xs sm:text-sm text-gray-400 mt-1">
+                  Enterprise tools, academic prototypes, and open-source applications.
+                </p>
               </div>
-            )}
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {standardList.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
-              ))}
-            </div>
-          </div>
-        )}
+            )
+          }
+        />
 
         {/* View All Projects Action */}
         <div className="mt-14 text-center">

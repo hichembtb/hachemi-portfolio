@@ -129,6 +129,15 @@ export const projects: Project[] = [
         icon: "HelpCircle"
       }
     ],
+    showcase: {
+      type: "device",
+      color: "#17131f",
+      layers: [
+        "/images/projects/yas-home/phone-responsive.png",
+        "/images/projects/yas-home/screenshot_2.png",
+        "/images/projects/yas-home/screenshot_3.png",
+      ],
+    },
     coverImage: "/images/projects/yas-home-portfolio.png",
     galleryImages: [
       "/images/projects/yas-home/phone-responsive.png",
@@ -220,6 +229,11 @@ export const projects: Project[] = [
         icon: "UserCheck"
       }
     ],
+    showcase: {
+      type: "print",
+      color: "#4a1268",
+      layers: ["/images/projects/Screenshot-2023-09-15-194947.png"],
+    },
     coverImage: "/images/projects/popo-portfolio.png",
     galleryImages: [
       "/images/projects/popo-portfolio.png",
@@ -294,6 +308,11 @@ export const projects: Project[] = [
         icon: "History"
       }
     ],
+    showcase: {
+      type: "print",
+      color: "#14361f",
+      layers: ["/images/projects/SARL-SAFIOR-PRODUCT-MANAGER-PREVIEW.png"],
+    },
     coverImage: "/images/projects/sarl-safior-preview.png",
     galleryImages: [
       "/images/projects/sarl-safior-preview.png",
@@ -381,6 +400,11 @@ export const projects: Project[] = [
       "Preview & Download Personal Teaching Schedule",
       "Preview & Download Colleague Teacher Schedules"
     ],
+    showcase: {
+      type: "screen",
+      color: "#12395c",
+      layers: ["/images/projects/Screenshot_1670418748.png"],
+    },
     coverImage: "/images/projects/teaclass-portfolio.png",
     galleryImages: [
       "/images/projects/teaclass-portfolio.png",
@@ -449,6 +473,10 @@ export const projects: Project[] = [
         icon: "Trash2"
       }
     ],
+    showcase: {
+      type: "print",
+      color: "#1f1b52",
+    },
     coverImage: "/images/projects/notemy-portfolio.png",
     galleryImages: [
       "/images/projects/notemy-portfolio.png",
@@ -517,6 +545,11 @@ export const projects: Project[] = [
         icon: "DollarSign"
       }
     ],
+    showcase: {
+      type: "print",
+      color: "#0f2547",
+      layers: ["/images/projects/noter-preview.png"],
+    },
     coverImage: "/images/projects/noter-portfolio.png",
     galleryImages: [
       "/images/projects/noter-portfolio.png",
@@ -576,6 +609,10 @@ export const projects: Project[] = [
         icon: "Briefcase"
       }
     ],
+    showcase: {
+      type: "print",
+      color: "#0f3b39",
+    },
     coverImage: "/images/projects/trouvex-portfolio.png",
     galleryImages: [
       "/images/projects/trouvex-portfolio.png"

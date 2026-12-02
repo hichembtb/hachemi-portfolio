@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { projects } from "@/data/projects";
-import { ProjectCard } from "@/components/projects/ProjectCard";
+import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Search, Layers } from "lucide-react";
 
@@ -27,6 +27,8 @@ export default function ProjectsPage() {
       return matchesCategory && matchesSearch;
     });
   }, [searchQuery, selectedCategory]);
+
+  const isDefaultView = selectedCategory === "All" && searchQuery === "";
 
   return (
     <div className="pt-28 pb-20 md:pt-36 md:pb-28">
@@ -91,34 +93,21 @@ export default function ProjectsPage() {
 
         {/* Projects Display */}
         {filteredProjects.length > 0 ? (
-          <div>
-            {/* If on default view (All + no search query), show structured hierarchy */}
-            {selectedCategory === "All" && searchQuery === "" ? (
-              <div className="space-y-16">
-                {/* Featured Projects (YasHome & POPO) */}
-                <div className="space-y-8">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse" />
-                    <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                      Featured Work & Flagship Projects
-                    </h2>
-                  </div>
-
-                  <div className="space-y-8">
-                    {filteredProjects
-                      .filter((p) => p.featured)
-                      .map((project) => (
-                        <ProjectCard
-                          key={project.slug}
-                          project={project}
-                          featuredLayout={true}
-                        />
-                      ))}
-                  </div>
+          <ProjectShowcase
+            projects={filteredProjects}
+            featuredHeader={
+              isDefaultView && (
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse" />
+                  <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                    Featured Work & Flagship Projects
+                  </h2>
                 </div>
-
-                {/* More Projects Section */}
-                <div className="space-y-6 pt-10 border-t border-white/[0.08]">
+              )
+            }
+            moreHeader={
+              isDefaultView && (
+                <div className="space-y-2 pt-10 border-t border-white/[0.08]">
                   <div className="flex items-center gap-2">
                     <Layers className="w-5 h-5 text-sky-400" />
                     <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
@@ -128,45 +117,10 @@ export default function ProjectsPage() {
                   <p className="text-sm text-gray-400">
                     Enterprise tools, client accounting suites, and open-source applications.
                   </p>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 pt-2">
-                    {filteredProjects
-                      .filter((p) => !p.featured)
-                      .map((project) => (
-                        <ProjectCard key={project.slug} project={project} />
-                      ))}
-                  </div>
                 </div>
-              </div>
-            ) : (
-              /* Filtered / Searched Grid */
-              <div className="space-y-8">
-                {filteredProjects.some((p) => p.featured) && (
-                  <div className="space-y-6 mb-8">
-                    {filteredProjects
-                      .filter((p) => p.featured)
-                      .map((project) => (
-                        <ProjectCard
-                          key={project.slug}
-                          project={project}
-                          featuredLayout={true}
-                        />
-                      ))}
-                  </div>
-                )}
-
-                {filteredProjects.some((p) => !p.featured) && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    {filteredProjects
-                      .filter((p) => !p.featured)
-                      .map((project) => (
-                        <ProjectCard key={project.slug} project={project} />
-                      ))}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
+              )
+            }
+          />
         ) : (
           <div className="text-center py-16 glass-card rounded-2xl border border-white/[0.08]">
             <Layers className="w-12 h-12 text-gray-400 mx-auto mb-3" />
