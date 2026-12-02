@@ -49,7 +49,7 @@ export const Navbar: React.FC = () => {
           </Link>
 
           {/* Desktop Nav Items */}
-          <nav className="hidden md:flex items-center gap-1 glass-pill px-4 py-1.5 rounded-full">
+          <nav className="hidden lg:flex items-center gap-1 glass-pill px-4 py-1.5 rounded-full">
             {siteConfig.navItems.map((item) => {
               const isActive =
                 item.href === "/"
@@ -72,7 +72,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             <a
               href={siteConfig.links.github}
               target="_blank"
@@ -85,7 +85,7 @@ export const Navbar: React.FC = () => {
 
             <Link
               href="/contact"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-md shadow-sky-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-xl bg-gradient-to-r from-sky-700 to-blue-700 hover:from-sky-800 hover:to-blue-800 text-white shadow-md shadow-sky-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Let&apos;s Talk</span>
@@ -96,7 +96,7 @@ export const Navbar: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-xl border border-white/10 transition-colors"
+            className="lg:hidden p-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-xl border border-white/10 transition-colors"
             aria-label="Toggle navigation menu"
             aria-expanded={isOpen}
           >
@@ -107,7 +107,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="md:hidden bg-[#080a0f]/95 backdrop-blur-2xl border-b border-white/10 px-4 pt-3 pb-6 mt-3 animate-in fade-in slide-in-from-top-4 duration-200">
+        <div className="lg:hidden bg-[#080a0f]/95 backdrop-blur-2xl border-b border-white/10 px-4 pt-3 pb-6 mt-3">
           <div className="flex flex-col gap-1.5">
             {siteConfig.navItems.map((item) => {
               const isActive =
@@ -135,7 +135,7 @@ export const Navbar: React.FC = () => {
             <Link
               href="/contact"
               onClick={handleClose}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-medium text-sm shadow-md"
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-sky-700 to-blue-700 text-white font-medium text-sm shadow-md"
             >
               <span>Get in Touch</span>
               <ArrowUpRight className="w-4 h-4" />

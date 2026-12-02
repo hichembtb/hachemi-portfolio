@@ -33,6 +33,8 @@ export interface Project {
   teacherFeatures?: string[];
   coverImage: string;
   galleryImages: string[];
+  /** Gallery images that are phone screenshots (9:16). */
+  portraitImages?: string[];
   githubUrl?: string;
   playStoreUrl?: string;
   appStoreUrl?: string;

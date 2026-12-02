@@ -8,6 +8,7 @@ interface SectionHeadingProps {
   subtitle?: string;
   centered?: boolean;
   className?: string;
+  as?: "h1" | "h2";
 }
 
 export const SectionHeading: React.FC<SectionHeadingProps> = ({
@@ -17,6 +18,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   subtitle,
   centered = false,
   className = "",
+  as: Heading = "h2",
 }) => {
   return (
     <div
@@ -31,9 +33,9 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
           </Badge>
         </div>
       )}
-      <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
+      <Heading className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
         {title}
-      </h2>
+      </Heading>
       {subtitle && (
         <p className="text-base sm:text-lg text-gray-400 leading-relaxed">
           {subtitle}

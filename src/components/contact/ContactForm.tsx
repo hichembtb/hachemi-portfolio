@@ -283,7 +283,7 @@ export const ContactForm: React.FC = () => {
                       setFormData({ ...formData, name: e.target.value })
                     }
                     placeholder="e.g. Alex Morgan"
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] focus:border-sky-500 text-white placeholder-gray-500 text-sm transition-colors outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] focus:border-sky-500 text-white placeholder-gray-400 text-sm transition-colors outline-none"
                   />
                 </div>
 
@@ -301,7 +301,7 @@ export const ContactForm: React.FC = () => {
                       setFormData({ ...formData, email: e.target.value })
                     }
                     placeholder="alex@example.com"
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] focus:border-sky-500 text-white placeholder-gray-500 text-sm transition-colors outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] focus:border-sky-500 text-white placeholder-gray-400 text-sm transition-colors outline-none"
                   />
                 </div>
               </div>
@@ -319,7 +319,7 @@ export const ContactForm: React.FC = () => {
                     setFormData({ ...formData, subject: e.target.value })
                   }
                   placeholder="e.g. Flutter Mobile App Development"
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] focus:border-sky-500 text-white placeholder-gray-500 text-sm transition-colors outline-none"
+                  className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] focus:border-sky-500 text-white placeholder-gray-400 text-sm transition-colors outline-none"
                 />
               </div>
 
@@ -337,7 +337,7 @@ export const ContactForm: React.FC = () => {
                     setFormData({ ...formData, message: e.target.value })
                   }
                   placeholder="Describe your project, timeline, or any questions you have..."
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] focus:border-sky-500 text-white placeholder-gray-500 text-sm transition-colors outline-none resize-y"
+                  className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] focus:border-sky-500 text-white placeholder-gray-400 text-sm transition-colors outline-none resize-y"
                 />
               </div>
 

@@ -41,11 +41,12 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="pt-28 pb-20 md:pt-36 md:pb-28">
+    <div className="pt-28 md:pt-36">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-16">
           <SectionHeading
+            as="h1"
             badge="About Me"
             badgeVariant="cyan"
             title="Engineering software with purpose, precision, and passion."
@@ -153,10 +154,9 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-
-        {/* Skills Section */}
-        <SkillsOverview />
       </div>
+
+      <SkillsOverview />
     </div>
   );
 }

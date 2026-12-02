@@ -141,6 +141,10 @@ export const projects: Project[] = [
       "/images/projects/yas-home/screenshot_7.png",
       "/images/projects/yas-home/screenshot_8.png"
     ],
+    portraitImages: Array.from(
+      { length: 8 },
+      (_, i) => `/images/projects/yas-home/screenshot_${i + 1}.png`
+    ),
     websiteUrl: "https://yas-home.com/",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.yashome.app",
     appStoreUrl: "https://apps.apple.com/us/app/yas-home-real-estate/id6754520633",

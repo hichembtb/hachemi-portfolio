@@ -1,66 +1,91 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Maximize2, X } from "lucide-react";
 
 interface ProjectGalleryProps {
   images: string[];
+  portraitImages?: string[];
   title: string;
 }
 
 export const ProjectGallery: React.FC<ProjectGalleryProps> = ({
   images,
+  portraitImages = [],
   title,
 }) => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (selectedImage) dialogRef.current?.showModal();
+  }, [selectedImage]);
 
   if (!images || images.length === 0) return null;
 
+  const hasPortraits = portraitImages.length > 0;
+  const close = () => dialogRef.current?.close();
+
   return (
     <div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {images.map((img, idx) => (
-          <div
-            key={idx}
-            className="group relative aspect-[16/10] rounded-2xl overflow-hidden bg-black/40 border border-white/[0.08] hover:border-sky-500/40 transition-all cursor-pointer shadow-lg"
-            onClick={() => setSelectedImage(img)}
-          >
-            <Image
-              src={img}
-              alt={`${title} Preview screenshot ${idx + 1}`}
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-            />
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors" />
+      <div
+        className={`grid gap-4 sm:gap-6 ${
+          hasPortraits ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1 md:grid-cols-2"
+        }`}
+      >
+        {images.map((img, idx) => {
+          const isPortrait = portraitImages.includes(img);
 
-            <div className="absolute top-3 right-3 p-2 rounded-xl bg-black/60 backdrop-blur-md text-white/80 opacity-0 group-hover:opacity-100 transition-opacity">
-              <Maximize2 className="w-4 h-4" />
-            </div>
-          </div>
-        ))}
+          return (
+            <button
+              key={img}
+              type="button"
+              className={`group relative rounded-2xl overflow-hidden bg-black/40 border border-white/[0.08] hover:border-sky-500/40 transition-colors cursor-pointer ${
+                isPortrait ? "aspect-[9/16]" : "aspect-video"
+              } ${hasPortraits && !isPortrait ? "col-span-full" : ""}`}
+              onClick={() => setSelectedImage(img)}
+              aria-label={`Enlarge ${title} screenshot ${idx + 1}`}
+            >
+              <Image
+                src={img}
+                alt={`${title} Preview screenshot ${idx + 1}`}
+                fill
+                sizes={
+                  isPortrait
+                    ? "(max-width: 640px) 50vw, 260px"
+                    : "(max-width: 768px) 100vw, 800px"
+                }
+                className="object-contain"
+              />
+
+              <span className="absolute top-3 right-3 p-2 rounded-xl bg-black/60 text-white/80 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+                <Maximize2 className="w-4 h-4" />
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox: the native dialog handles Escape and focus */}
       {selectedImage && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-in fade-in duration-200"
-          onClick={() => setSelectedImage(null)}
+        <dialog
+          ref={dialogRef}
+          className="fixed inset-0 m-0 w-full h-full max-w-none max-h-none bg-black/90 p-4"
+          aria-label={`${title} screenshot`}
+          onClose={() => setSelectedImage(null)}
+          onClick={close}
         >
           <button
             type="button"
-            className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
-            onClick={() => setSelectedImage(null)}
+            className="absolute top-6 right-6 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+            onClick={close}
             aria-label="Close image preview"
           >
             <X className="w-6 h-6" />
           </button>
 
-          <div
-            className="relative max-w-5xl max-h-[85vh] w-full h-[80vh] rounded-2xl overflow-hidden border border-white/10"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="relative w-full h-full max-w-5xl mx-auto">
             <Image
               src={selectedImage}
               alt={`${title} High Resolution Preview`}
@@ -69,7 +94,7 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({
               className="object-contain"
             />
           </div>
-        </div>
+        </dialog>
       )}
     </div>
   );

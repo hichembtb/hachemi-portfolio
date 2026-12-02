@@ -121,19 +121,19 @@ export default async function ProjectDetailPage({ params }: Props) {
             {/* Metadata Bar */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-white/[0.08]">
               <div>
-                <p className="text-[11px] font-mono text-gray-500 uppercase tracking-wider">Role</p>
+                <p className="text-[11px] font-mono text-gray-400 uppercase tracking-wider">Role</p>
                 <p className="text-sm font-semibold text-white mt-0.5">{project.role}</p>
               </div>
               <div>
-                <p className="text-[11px] font-mono text-gray-500 uppercase tracking-wider">Timeline</p>
+                <p className="text-[11px] font-mono text-gray-400 uppercase tracking-wider">Timeline</p>
                 <p className="text-sm font-semibold text-white mt-0.5">{project.period}</p>
               </div>
               <div>
-                <p className="text-[11px] font-mono text-gray-500 uppercase tracking-wider">Company</p>
+                <p className="text-[11px] font-mono text-gray-400 uppercase tracking-wider">Company</p>
                 <p className="text-sm font-semibold text-sky-400 mt-0.5">{project.company || "Independent"}</p>
               </div>
               <div>
-                <p className="text-[11px] font-mono text-gray-500 uppercase tracking-wider">Status</p>
+                <p className="text-[11px] font-mono text-gray-400 uppercase tracking-wider">Status</p>
                 <p className="text-sm font-semibold text-emerald-400 mt-0.5">
                   {project.status}
                 </p>
@@ -196,7 +196,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
           {/* Cover Visual */}
           <div className="lg:col-span-5">
-            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-black/40 border border-white/10 shadow-2xl">
+            <div className="relative aspect-video rounded-2xl overflow-hidden bg-black/40 border border-white/10 shadow-2xl">
               <Image
                 src={project.coverImage}
                 alt={project.title}
@@ -293,7 +293,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                                   <span>{step}</span>
                                 </div>
                                 {sIdx < contrib.steps!.length - 1 && (
-                                  <ArrowRight className="w-3.5 h-3.5 text-gray-500 shrink-0" />
+                                  <ArrowRight className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                                 )}
                               </React.Fragment>
                             ))}
@@ -394,6 +394,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 </div>
                 <ProjectGallery
                   images={project.galleryImages}
+                  portraitImages={project.portraitImages}
                   title={project.title}
                 />
               </div>

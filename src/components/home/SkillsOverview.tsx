@@ -44,7 +44,7 @@ export const SkillsOverview: React.FC = () => {
                 </div>
 
                 {/* Skills list */}
-                <div className="grid grid-cols-2 gap-2.5 mt-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2 gap-2.5 mt-6">
                   {category.skills.map((skill) => (
                     <div
                       key={skill.name}
@@ -54,17 +54,17 @@ export const SkillsOverview: React.FC = () => {
                           : "bg-black/20 border-white/[0.04] text-gray-400"
                       }`}
                     >
-                      <div className="flex items-center gap-2 truncate">
+                      <div className="flex items-center gap-2 min-w-0">
                         <CheckCircle2
                           className={`w-3.5 h-3.5 shrink-0 ${
                             skill.highlight
                               ? "text-emerald-400"
-                              : "text-gray-500"
+                              : "text-gray-400"
                           }`}
                         />
-                        <span className="font-medium truncate">{skill.name}</span>
+                        <span className="font-medium">{skill.name}</span>
                       </div>
-                      <span className="text-[10px] font-mono text-gray-500 shrink-0 ml-2">
+                      <span className="text-[10px] font-mono text-gray-400 shrink-0 ml-2">
                         {skill.level}
                       </span>
                     </div>

@@ -125,7 +125,7 @@ export const Hero: React.FC = () => {
 
                   <div className="pl-4 space-y-1.5 border-l border-white/10 ml-2">
                     <div>
-                      <span className="text-gray-500">&#47;&#47; Core Identity</span>
+                      <span className="text-gray-400">&#47;&#47; Core Identity</span>
                     </div>
                     <div>
                       <span className="text-sky-400">final</span> name ={" "}
@@ -141,7 +141,7 @@ export const Hero: React.FC = () => {
                     </div>
 
                     <div className="pt-2">
-                      <span className="text-gray-500">&#47;&#47; Core Stack</span>
+                      <span className="text-gray-400">&#47;&#47; Core Stack</span>
                     </div>
                     <div>
                       <span className="text-sky-400">List&lt;String&gt;</span> stack = [

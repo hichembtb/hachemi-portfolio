@@ -34,6 +34,7 @@ export default function ProjectsPage() {
         {/* Header */}
         <div className="max-w-3xl mb-12">
           <SectionHeading
+            as="h1"
             badge="Portfolio Catalog"
             badgeVariant="cyan"
             title="Projects & Applications"
@@ -168,7 +169,7 @@ export default function ProjectsPage() {
           </div>
         ) : (
           <div className="text-center py-16 glass-card rounded-2xl border border-white/[0.08]">
-            <Layers className="w-12 h-12 text-gray-500 mx-auto mb-3" />
+            <Layers className="w-12 h-12 text-gray-400 mx-auto mb-3" />
             <h3 className="text-lg font-bold text-white mb-1">No matching projects found</h3>
             <p className="text-sm text-gray-400 mb-4">
               Try adjusting your search query or selecting &quot;All&quot; categories.

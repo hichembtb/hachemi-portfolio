@@ -19,11 +19,11 @@ export const StatsOverview: React.FC = () => {
               key={stat.label}
               className="glass-card rounded-2xl p-5 sm:p-6 border border-white/[0.08] hover:border-sky-500/30 transition-all group"
             >
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex flex-col items-start gap-3 xl:flex-row xl:items-center xl:justify-between mb-3">
                 <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06] group-hover:bg-white/[0.08] transition-colors">
                   {statIcons[idx % statIcons.length]}
                 </div>
-                <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white group-hover:text-sky-400 transition-colors">
+                <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-white group-hover:text-sky-400 transition-colors">
                   {stat.value}
                 </span>
               </div>

@@ -11,13 +11,9 @@ export const metadata: Metadata = {
 
 export default function ExperiencePage() {
   return (
-    <div className="pt-28 pb-20 md:pt-36 md:pb-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ExperienceTimeline />
-        <div className="mt-12">
-          <CallToAction />
-        </div>
-      </div>
+    <div className="pt-8 md:pt-16">
+      <ExperienceTimeline headingLevel="h1" />
+      <CallToAction />
     </div>
   );
 }

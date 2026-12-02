@@ -32,7 +32,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
         <div className="relative z-10 lg:grid lg:grid-cols-12 lg:gap-10 items-center">
           {/* Visual / Mockup Side */}
-          <div className="lg:col-span-6 aspect-[16/10] w-full relative rounded-2xl overflow-hidden bg-black/40 border border-white/[0.08] shadow-lg mb-6 lg:mb-0">
+          <div className="lg:col-span-6 aspect-video w-full relative rounded-2xl overflow-hidden bg-black/40 border border-white/[0.08] shadow-lg mb-6 lg:mb-0">
             <Image
               src={project.coverImage}
               alt={project.title}
@@ -71,11 +71,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
                   Featured Project
                 </span>
-                <span className="text-xs font-mono text-gray-500">•</span>
+                <span className="text-xs font-mono text-gray-400">•</span>
                 <span className="text-xs font-mono text-gray-400">{project.period}</span>
                 {project.company && (
                   <>
-                    <span className="text-xs font-mono text-gray-500">•</span>
+                    <span className="text-xs font-mono text-gray-400">•</span>
                     <span className="text-xs font-mono text-sky-400 inline-flex items-center gap-1">
                       <Building2 className="w-3 h-3 text-violet-400" />
                       {project.company}
@@ -121,7 +121,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   </span>
                 ))}
                 {project.technologies.length > 5 && (
-                  <span className="text-xs font-mono px-2.5 py-1 rounded-lg bg-white/[0.02] text-gray-500">
+                  <span className="text-xs font-mono px-2.5 py-1 rounded-lg bg-white/[0.02] text-gray-400">
                     +{project.technologies.length - 5} more
                   </span>
                 )}
@@ -204,7 +204,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     <div className="glass-card rounded-2xl overflow-hidden border border-white/[0.08] hover:border-sky-500/40 transition-all duration-300 flex flex-col justify-between group p-5 sm:p-6">
       <div>
         {/* Visual / Screenshot Area */}
-        <div className="relative overflow-hidden rounded-xl bg-black/40 border border-white/[0.06] aspect-[16/10] w-full mb-5">
+        <div className="relative overflow-hidden rounded-xl bg-black/40 border border-white/[0.06] aspect-video w-full mb-5">
           <Image
             src={project.coverImage}
             alt={project.title}
@@ -279,7 +279,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             </span>
           ))}
           {project.technologies.length > 4 && (
-            <span className="text-[11px] font-mono px-2 py-1 rounded-lg bg-white/[0.02] text-gray-500">
+            <span className="text-[11px] font-mono px-2 py-1 rounded-lg bg-white/[0.02] text-gray-400">
               +{project.technologies.length - 4} more
             </span>
           )}
@@ -352,7 +352,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           {project.isPrivate && !project.githubUrl && !project.appStoreUrl && !project.playStoreUrl && (
             <span
               title="Private Client Project"
-              className="p-2 rounded-lg bg-white/[0.03] text-gray-500 border border-white/[0.04] cursor-help"
+              className="p-2 rounded-lg bg-white/[0.03] text-gray-400 border border-white/[0.04] cursor-help"
             >
               <Lock className="w-3.5 h-3.5" />
             </span>

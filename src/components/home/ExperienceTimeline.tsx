@@ -3,11 +3,14 @@ import { experienceData } from "@/data/experience";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Calendar, MapPin, CheckCircle2 } from "lucide-react";
 
-export const ExperienceTimeline: React.FC = () => {
+export const ExperienceTimeline: React.FC<{ headingLevel?: "h1" | "h2" }> = ({
+  headingLevel = "h2",
+}) => {
   return (
     <section className="py-20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
+          as={headingLevel}
           badge="Career Journey"
           badgeVariant="violet"
           title="Experience & Project History"
