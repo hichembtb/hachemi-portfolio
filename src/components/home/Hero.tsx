@@ -120,7 +120,7 @@ export const Hero: React.FC = () => {
                     <span className="text-violet-400">class</span>{" "}
                     <span className="text-sky-300">DeveloperProfile</span>{" "}
                     <span className="text-violet-400">extends</span>{" "}
-                    <span className="text-amber-300">GetxController</span> &#123;
+                    <span className="text-amber-300">Cubit&lt;DeveloperState&gt;</span> &#123;
                   </div>
 
                   <div className="pl-4 space-y-1.5 border-l border-white/10 ml-2">
@@ -148,7 +148,7 @@ export const Hero: React.FC = () => {
                     </div>
                     <div className="pl-4 text-emerald-300">
                       &quot;Flutter&quot;, &quot;Dart&quot;, &quot;Firebase&quot;,<br />
-                      &quot;GetX&quot;, &quot;Hive DB&quot;, &quot;Next.js&quot;
+                      &quot;Bloc / Cubit&quot;, &quot;Hive DB&quot;, &quot;Next.js&quot;
                     </div>
                     <div>];</div>
 
