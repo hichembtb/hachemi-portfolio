@@ -22,7 +22,7 @@ Some text is hardcoded in `Hero.tsx`, `about/page.tsx`, other components, `layou
 - Fill the `Project` type; the case study route and sitemap entry follow from the data.
 - Images go in `public/images/projects/`.
 - `featured: true` selects the large card layout.
-- Set `status` for academic or personal work: the fallback in `projects/[slug]/page.tsx` shows "Production / Live" for any project with a `company`.
+- `status` is required and shown on the case study. Confirm the classification with the user (client, academic, open source, live product); never infer it.
 - A new `category` also needs the type union, the filter lists in `FeaturedProjects.tsx` and `projects/page.tsx`, and the color map in `ProjectCard.tsx`.
 
 ## Images

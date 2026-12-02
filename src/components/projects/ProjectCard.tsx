@@ -12,17 +12,17 @@ interface ProjectCardProps {
   featuredLayout?: boolean;
 }
 
+export const categoryVariantMap: Record<string, "cyan" | "emerald" | "violet" | "amber" | "neutral"> = {
+  "Mobile App": "cyan",
+  "Enterprise": "amber",
+  "Open Source": "emerald",
+  "Utility": "violet",
+};
+
 export const ProjectCard: React.FC<ProjectCardProps> = ({
   project,
   featuredLayout = false,
 }) => {
-  const categoryVariantMap: Record<string, "cyan" | "emerald" | "violet" | "amber" | "neutral"> = {
-    "Mobile App": "cyan",
-    "Enterprise": "amber",
-    "Open Source": "emerald",
-    "Utility": "violet",
-  };
-
   if (featuredLayout) {
     return (
       <div className="relative rounded-3xl overflow-hidden glass-card border border-white/[0.12] hover:border-sky-500/40 transition-all duration-500 group shadow-2xl p-6 sm:p-8 lg:p-10">

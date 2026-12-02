@@ -13,7 +13,7 @@ export interface Project {
   title: string;
   tagline: string;
   company?: string;
-  status?: string;
+  status: string;
   platforms?: string[];
   description: string;
   fullDescription: string[];

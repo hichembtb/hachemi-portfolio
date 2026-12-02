@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { projects, getProjectBySlug } from "@/data/projects";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { categoryVariantMap } from "@/components/projects/ProjectCard";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { GithubIcon, GooglePlayIcon, AppleIcon, GlobeIcon } from "@/components/ui/Icons";
 import {
@@ -91,7 +92,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-16">
           <div className="lg:col-span-7 space-y-5">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="cyan">{project.category}</Badge>
+              <Badge variant={categoryVariantMap[project.category]}>{project.category}</Badge>
               {project.company && (
                 <Badge variant="violet" className="border-violet-500/30">
                   <Building2 className="w-3 h-3 text-violet-400" />
@@ -134,7 +135,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               <div>
                 <p className="text-[11px] font-mono text-gray-500 uppercase tracking-wider">Status</p>
                 <p className="text-sm font-semibold text-emerald-400 mt-0.5">
-                  {project.status || (project.company ? "Production / Live" : (project.category === "Open Source" ? "Open Source" : "Academic Project"))}
+                  {project.status}
                 </p>
               </div>
             </div>
