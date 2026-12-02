@@ -2,110 +2,55 @@
 
 import React, { useState, useMemo } from "react";
 import { projects } from "@/data/projects";
-import { ProjectCard } from "@/components/projects/ProjectCard";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
-import { ArrowRight, Layers } from "lucide-react";
+import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
+import Link from "next/link";
+import { CategoryFilter } from "@/components/projects/CategoryFilter";
+import { ArrowRight } from "lucide-react";
 
 export const FeaturedProjects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
-  const categories = ["All", "Mobile App", "Enterprise", "Open Source"];
-
-  const { featuredList, standardList } = useMemo(() => {
-    const list =
+  const filteredProjects = useMemo(
+    () =>
       selectedCategory === "All"
         ? projects
-        : projects.filter((p) => p.category === selectedCategory);
-
-    const featured = list.filter((p) => p.featured);
-    const standard = list.filter((p) => !p.featured);
-
-    return { featuredList: featured, standardList: standard };
-  }, [selectedCategory]);
+        : projects.filter((p) => p.category === selectedCategory),
+    [selectedCategory]
+  );
+  const hasFeatured = filteredProjects.some((p) => p.featured);
 
   return (
-    <section className="py-20 relative">
+    <section className="pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <SectionHeading
-            badge="Selected Works"
-            badgeVariant="cyan"
-            title="Featured Projects & Case Studies"
-            subtitle="Explore real-world mobile applications and enterprise platforms engineered with Flutter, Firebase, and clean architecture."
-            className="mb-0"
-          />
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6 border-t border-white/20 pt-8">
+          <h3 className="display text-2xl sm:text-3xl text-white max-w-xl">
+            Projects &amp; case studies
+          </h3>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md self-start md:self-auto">
-            {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setSelectedCategory(category)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-200 cursor-pointer ${
-                  selectedCategory === category
-                    ? "bg-sky-500/20 text-sky-300 border border-sky-500/30 shadow-sm"
-                    : "text-gray-400 hover:text-white hover:bg-white/5 border border-transparent"
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
+          <CategoryFilter selected={selectedCategory} onSelect={setSelectedCategory} />
         </div>
 
-        {/* Featured Projects Highlight (YasHome & POPO) */}
-        {featuredList.length > 0 && (
-          <div className="space-y-8 mb-16">
-            {featuredList.map((project) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                featuredLayout={true}
-              />
-            ))}
-          </div>
-        )}
-
-        {/* More Projects Section */}
-        {standardList.length > 0 && (
-          <div className="space-y-6">
-            {featuredList.length > 0 && (
-              <div className="flex items-center justify-between pt-8 border-t border-white/[0.08] mb-6">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-sky-400" />
-                    <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                      More Projects & Applications
-                    </h3>
-                  </div>
-                  <p className="text-xs sm:text-sm text-gray-400 mt-1">
-                    Enterprise tools, academic prototypes, and open-source applications.
-                  </p>
-                </div>
+        <ProjectShowcase
+          projects={filteredProjects}
+          moreHeader={
+            hasFeatured && (
+              <div className="pt-8 border-t border-white/20">
+                <h3 className="display text-xl sm:text-2xl text-white">
+                  More projects &amp; applications
+                </h3>
+                <p className="text-sm text-neutral-400 mt-2">
+                  Enterprise tools, academic prototypes, and open-source applications.
+                </p>
               </div>
-            )}
+            )
+          }
+        />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {standardList.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* View All Projects Action */}
-        <div className="mt-14 text-center">
-          <Button
-            href="/projects"
-            variant="secondary"
-            size="lg"
-            icon={<ArrowRight className="w-4 h-4 text-sky-400" />}
-          >
-            Explore All Project Details
-          </Button>
+        <div className="mt-14">
+          <Link href="/projects" className="btn btn-line text-white">
+            Explore all project details
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

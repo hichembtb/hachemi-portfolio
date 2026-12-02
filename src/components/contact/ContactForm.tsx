@@ -10,7 +10,7 @@ import {
   Copy,
   MapPin,
   Clock,
-  Sparkles,
+  LoaderCircle,
   Smartphone,
   AlertCircle,
 } from "lucide-react";
@@ -89,22 +89,22 @@ export const ContactForm: React.FC = () => {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       {/* Left Info Column */}
       <div className="lg:col-span-5 space-y-6">
-        <div className="glass-card rounded-2xl p-6 sm:p-8 border border-white/[0.08] space-y-6">
+        <div className="space-y-6 border-t border-white pt-6">
           <div className="space-y-2">
-            <h3 className="text-xl font-bold text-white">Contact Information</h3>
-            <p className="text-sm text-gray-400 leading-relaxed">
+            <h2 className="display text-xl text-white">Contact Information</h2>
+            <p className="text-sm text-neutral-400 leading-relaxed">
               Feel free to reach out directly via email or the contact form for inquiries, freelance projects, or mobile development consulting.
             </p>
           </div>
 
           {/* Direct Email Card */}
-          <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between gap-3">
+          <div className="flex items-center justify-between gap-3 border-y border-white/20 py-4">
             <div className="flex items-center gap-3 truncate">
-              <div className="p-2 rounded-lg bg-sky-500/10 text-sky-400">
+              <div className="py-2 pr-1 text-white">
                 <Mail className="w-4 h-4" />
               </div>
               <div className="truncate">
-                <p className="text-[11px] font-mono text-gray-400">Email Address</p>
+                <p className="text-xs text-neutral-400">Email Address</p>
                 <p className="text-sm font-medium text-white truncate">
                   {siteConfig.email}
                 </p>
@@ -114,11 +114,12 @@ export const ContactForm: React.FC = () => {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white transition-colors shrink-0"
+              className="shrink-0 border border-white/30 p-2.5 text-white transition-colors hover:bg-white hover:text-ink cursor-pointer"
+              aria-label="Copy email to clipboard"
               title="Copy email to clipboard"
             >
               {copiedEmail ? (
-                <Check className="w-4 h-4 text-emerald-400" />
+                <Check className="w-4 h-4" />
               ) : (
                 <Copy className="w-4 h-4" />
               )}
@@ -127,22 +128,22 @@ export const ContactForm: React.FC = () => {
 
           {/* Location & Availability */}
           <div className="space-y-3 pt-2">
-            <div className="flex items-center gap-3 text-sm text-gray-300">
-              <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
+            <div className="flex items-center gap-3 text-sm text-neutral-300">
+              <div className="py-2 pr-1 text-white">
                 <MapPin className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[11px] font-mono text-gray-400">Location</p>
+                <p className="text-xs text-neutral-400">Location</p>
                 <p className="font-medium text-white">{siteConfig.location}</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 text-sm text-gray-300">
-              <div className="p-2 rounded-lg bg-violet-500/10 text-violet-400">
+            <div className="flex items-center gap-3 text-sm text-neutral-300">
+              <div className="py-2 pr-1 text-white">
                 <Clock className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[11px] font-mono text-gray-400">Status</p>
+                <p className="text-xs text-neutral-400">Status</p>
                 <p className="font-medium text-white">{siteConfig.status}</p>
               </div>
             </div>
@@ -150,7 +151,7 @@ export const ContactForm: React.FC = () => {
 
           {/* Social Connect */}
           <div className="pt-4 border-t border-white/[0.08] space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+            <p className="text-sm font-bold text-white">
               Profiles & Repositories
             </p>
             <div className="flex flex-wrap gap-2">
@@ -158,9 +159,9 @@ export const ContactForm: React.FC = () => {
                 href={siteConfig.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white text-xs font-medium border border-white/10 transition-colors"
+                className="inline-flex items-center gap-2 border border-white/30 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-white hover:text-ink"
               >
-                <GithubIcon className="w-3.5 h-3.5 text-sky-400" />
+                <GithubIcon className="w-3.5 h-3.5" />
                 <span>GitHub</span>
               </a>
 
@@ -168,9 +169,9 @@ export const ContactForm: React.FC = () => {
                 href={siteConfig.links.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white text-xs font-medium border border-white/10 transition-colors"
+                className="inline-flex items-center gap-2 border border-white/30 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-white hover:text-ink"
               >
-                <LinkedInIcon className="w-3.5 h-3.5 text-sky-400" />
+                <LinkedInIcon className="w-3.5 h-3.5" />
                 <span>LinkedIn</span>
               </a>
 
@@ -178,9 +179,9 @@ export const ContactForm: React.FC = () => {
                 href={siteConfig.links.playStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-medium border border-emerald-500/20 transition-colors"
+                className="inline-flex items-center gap-2 border border-white/30 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-white hover:text-ink"
               >
-                <Smartphone className="w-3.5 h-3.5 text-emerald-400" />
+                <Smartphone className="w-3.5 h-3.5" />
                 <span>Play Store</span>
               </a>
             </div>
@@ -190,17 +191,17 @@ export const ContactForm: React.FC = () => {
 
       {/* Right Form Column */}
       <div className="lg:col-span-7">
-        <div className="glass-card rounded-2xl p-6 sm:p-8 md:p-10 border border-white/[0.08] relative overflow-hidden">
+        <div className="border-t border-white pt-6">
           {isSubmitted ? (
             <div className="text-center py-12 space-y-4">
-              <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-white text-ink flex items-center justify-center mx-auto mb-4">
                 <Check className="w-8 h-8" />
               </div>
-              <h3 className="text-2xl font-bold text-white">Message Sent Successfully!</h3>
-              <p className="text-gray-300 text-sm max-w-md mx-auto leading-relaxed">
+              <h2 className="display text-2xl text-white">Message Sent Successfully!</h2>
+              <p className="text-neutral-300 text-sm max-w-md mx-auto leading-relaxed">
                 Thank you, {formData.name || "friend"}! Your message has been delivered through Netlify Forms and I will get back to you shortly.
               </p>
-              <div className="pt-4 flex justify-center gap-3">
+              <div className="pt-4 flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
                   onClick={() => {
@@ -208,13 +209,13 @@ export const ContactForm: React.FC = () => {
                     setErrorMessage(null);
                     setFormData({ name: "", email: "", subject: "", message: "", "bot-field": "" });
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-medium transition-colors cursor-pointer"
+                  className="btn btn-line text-white"
                 >
                   Send another message
                 </button>
                 <a
                   href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(formData.subject || "Project Inquiry")}&body=${encodeURIComponent(formData.message)}`}
-                  className="px-5 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-medium border border-sky-500/30 transition-colors"
+                  className="btn btn-signal"
                 >
                   Open in Email Client
                 </a>
@@ -247,8 +248,8 @@ export const ContactForm: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <h3 className="text-xl font-bold text-white">Send a Message</h3>
-                <p className="text-xs text-gray-400">
+                <h2 className="display text-xl text-white">Send a Message</h2>
+                <p className="text-xs text-neutral-400">
                   Fill in the details below and I will respond as soon as possible.
                 </p>
               </div>
@@ -258,20 +259,20 @@ export const ContactForm: React.FC = () => {
                 <div
                   role="alert"
                   aria-live="polite"
-                  className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm flex items-start gap-3"
+                  className="bg-signal p-4 text-white text-sm flex items-start gap-3"
                 >
-                  <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+                  <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
                   <div className="flex-1">
-                    <p className="font-semibold text-rose-200">Unable to send message</p>
-                    <p className="mt-0.5 text-rose-300/90">{errorMessage}</p>
+                    <p className="font-bold">Unable to send message</p>
+                    <p className="mt-0.5">{errorMessage}</p>
                   </div>
                 </div>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="name" className="text-xs font-medium text-gray-300">
-                    Your Name <span className="text-rose-400">*</span>
+                  <label htmlFor="name" className="text-sm font-bold text-white">
+                    Your Name <span aria-hidden="true">*</span>
                   </label>
                   <input
                     id="name"
@@ -283,13 +284,13 @@ export const ContactForm: React.FC = () => {
                       setFormData({ ...formData, name: e.target.value })
                     }
                     placeholder="e.g. Alex Morgan"
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] focus:border-sky-500 text-white placeholder-gray-500 text-sm transition-colors outline-none"
+                    className="field"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="email" className="text-xs font-medium text-gray-300">
-                    Email Address <span className="text-rose-400">*</span>
+                  <label htmlFor="email" className="text-sm font-bold text-white">
+                    Email Address <span aria-hidden="true">*</span>
                   </label>
                   <input
                     id="email"
@@ -301,13 +302,13 @@ export const ContactForm: React.FC = () => {
                       setFormData({ ...formData, email: e.target.value })
                     }
                     placeholder="alex@example.com"
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] focus:border-sky-500 text-white placeholder-gray-500 text-sm transition-colors outline-none"
+                    className="field"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="subject" className="text-xs font-medium text-gray-300">
+                <label htmlFor="subject" className="text-sm font-bold text-white">
                   Subject / Project Type
                 </label>
                 <input
@@ -319,13 +320,13 @@ export const ContactForm: React.FC = () => {
                     setFormData({ ...formData, subject: e.target.value })
                   }
                   placeholder="e.g. Flutter Mobile App Development"
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] focus:border-sky-500 text-white placeholder-gray-500 text-sm transition-colors outline-none"
+                  className="field"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="message" className="text-xs font-medium text-gray-300">
-                  Your Message <span className="text-rose-400">*</span>
+                <label htmlFor="message" className="text-sm font-bold text-white">
+                  Your Message <span aria-hidden="true">*</span>
                 </label>
                 <textarea
                   id="message"
@@ -337,7 +338,7 @@ export const ContactForm: React.FC = () => {
                     setFormData({ ...formData, message: e.target.value })
                   }
                   placeholder="Describe your project, timeline, or any questions you have..."
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] focus:border-sky-500 text-white placeholder-gray-500 text-sm transition-colors outline-none resize-y"
+                  className="field resize-y"
                 />
               </div>
 
@@ -349,7 +350,7 @@ export const ContactForm: React.FC = () => {
                 className="w-full"
                 icon={
                   isSubmitting ? (
-                    <Sparkles className="w-4 h-4 animate-spin" />
+                    <LoaderCircle className="w-4 h-4 motion-safe:animate-spin" />
                   ) : (
                     <Send className="w-4 h-4" />
                   )

@@ -129,6 +129,16 @@ export const projects: Project[] = [
         icon: "HelpCircle"
       }
     ],
+    showcase: {
+      type: "device",
+      color: "#161616",
+      thumb: { src: "/images/projects/yas-home/screenshot_2.png", position: "50% 40%" },
+      layers: [
+        "/images/projects/yas-home/phone-responsive.png",
+        "/images/projects/yas-home/screenshot_2.png",
+        "/images/projects/yas-home/screenshot_3.png",
+      ],
+    },
     coverImage: "/images/projects/yas-home-portfolio.png",
     galleryImages: [
       "/images/projects/yas-home/phone-responsive.png",
@@ -141,6 +151,10 @@ export const projects: Project[] = [
       "/images/projects/yas-home/screenshot_7.png",
       "/images/projects/yas-home/screenshot_8.png"
     ],
+    portraitImages: Array.from(
+      { length: 8 },
+      (_, i) => `/images/projects/yas-home/screenshot_${i + 1}.png`
+    ),
     websiteUrl: "https://yas-home.com/",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.yashome.app",
     appStoreUrl: "https://apps.apple.com/us/app/yas-home-real-estate/id6754520633",
@@ -216,6 +230,11 @@ export const projects: Project[] = [
         icon: "UserCheck"
       }
     ],
+    showcase: {
+      type: "print",
+      color: "#202020",
+      thumb: { position: "67% 50%" },
+    },
     coverImage: "/images/projects/popo-portfolio.png",
     galleryImages: [
       "/images/projects/popo-portfolio.png",
@@ -290,6 +309,11 @@ export const projects: Project[] = [
         icon: "History"
       }
     ],
+    showcase: {
+      type: "print",
+      color: "#161616",
+      thumb: { position: "83% 50%" },
+    },
     coverImage: "/images/projects/sarl-safior-preview.png",
     galleryImages: [
       "/images/projects/sarl-safior-preview.png",
@@ -377,6 +401,12 @@ export const projects: Project[] = [
       "Preview & Download Personal Teaching Schedule",
       "Preview & Download Colleague Teacher Schedules"
     ],
+    showcase: {
+      type: "screen",
+      color: "#202020",
+      thumb: { src: "/images/projects/Screenshot_1670418748.png", position: "50% 15%" },
+      layers: ["/images/projects/Screenshot_1670418748.png"],
+    },
     coverImage: "/images/projects/teaclass-portfolio.png",
     galleryImages: [
       "/images/projects/teaclass-portfolio.png",
@@ -445,6 +475,11 @@ export const projects: Project[] = [
         icon: "Trash2"
       }
     ],
+    showcase: {
+      type: "print",
+      color: "#161616",
+      thumb: { position: "36% 50%" },
+    },
     coverImage: "/images/projects/notemy-portfolio.png",
     galleryImages: [
       "/images/projects/notemy-portfolio.png",
@@ -513,6 +548,11 @@ export const projects: Project[] = [
         icon: "DollarSign"
       }
     ],
+    showcase: {
+      type: "print",
+      color: "#202020",
+      thumb: { position: "66% 50%" },
+    },
     coverImage: "/images/projects/noter-portfolio.png",
     galleryImages: [
       "/images/projects/noter-portfolio.png",
@@ -572,6 +612,11 @@ export const projects: Project[] = [
         icon: "Briefcase"
       }
     ],
+    showcase: {
+      type: "print",
+      color: "#161616",
+      thumb: { position: "62% 50%" },
+    },
     coverImage: "/images/projects/trouvex-portfolio.png",
     galleryImages: [
       "/images/projects/trouvex-portfolio.png"

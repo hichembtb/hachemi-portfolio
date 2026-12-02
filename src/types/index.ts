@@ -8,6 +8,26 @@ export interface MajorContribution {
   icon?: string;
 }
 
+/** How a project is composed on its card. */
+export interface ProjectShowcase {
+  /**
+   * device: transparent device cut-out, then screens behind it.
+   * screen: raw phone screenshot in a bezel (the cover is not shown).
+   * print: the whole cover, straight, in an off-white mat.
+   */
+  type: 'device' | 'screen' | 'print';
+  /** Sheet colour. Must stay dark enough for white text. */
+  color: string;
+  layers?: string[];
+  /** Framing of the small portrait thumbnail in the project wheel. */
+  thumb?: {
+    /** Defaults to the cover image. */
+    src?: string;
+    /** CSS object-position, used to frame a phone inside a wide image. */
+    position: string;
+  };
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -32,7 +52,10 @@ export interface Project {
   adminFeatures?: string[];
   teacherFeatures?: string[];
   coverImage: string;
+  showcase?: ProjectShowcase;
   galleryImages: string[];
+  /** Gallery images that are phone screenshots (9:16). */
+  portraitImages?: string[];
   githubUrl?: string;
   playStoreUrl?: string;
   appStoreUrl?: string;

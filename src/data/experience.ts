@@ -27,7 +27,7 @@ export const experienceData: ExperienceItem[] = [
     achievements: [
       "Engineered POPO Grocery Delivery with phone OTP authentication, dynamic cart system, and real-time Firestore synchronization.",
       "Managed complete release lifecycle on Google Play Console, including compliance, bundle generation, and deployment.",
-      "Delivered responsive mobile UI/UX designs with fluid 60fps animations using GetX and Flutter."
+      "Delivered responsive mobile UI/UX with animations, using Flutter and GetX."
     ],
     technologies: ["Flutter", "Dart", "Firebase", "GetX", "Google Play Console", "Cloud Firestore"]
   },
