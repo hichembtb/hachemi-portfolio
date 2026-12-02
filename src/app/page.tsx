@@ -1,5 +1,6 @@
 import { Hero } from "@/components/home/Hero";
 import { StatsOverview } from "@/components/home/StatsOverview";
+import { ProjectWheel } from "@/components/home/ProjectWheel";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { SkillsOverview } from "@/components/home/SkillsOverview";
 import { ExperienceTimeline } from "@/components/home/ExperienceTimeline";
@@ -10,7 +11,10 @@ export default function HomePage() {
     <div className="relative">
       <Hero />
       <StatsOverview />
-      <FeaturedProjects />
+      <ProjectWheel />
+      <div id="gallery" className="scroll-mt-24">
+        <FeaturedProjects />
+      </div>
       <SkillsOverview />
       <ExperienceTimeline />
       <CallToAction />

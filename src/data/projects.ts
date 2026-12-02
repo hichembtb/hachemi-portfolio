@@ -132,6 +132,7 @@ export const projects: Project[] = [
     showcase: {
       type: "device",
       color: "#17131f",
+      thumb: { src: "/images/projects/yas-home/screenshot_2.png", position: "50% 40%" },
       layers: [
         "/images/projects/yas-home/phone-responsive.png",
         "/images/projects/yas-home/screenshot_2.png",
@@ -232,6 +233,7 @@ export const projects: Project[] = [
     showcase: {
       type: "print",
       color: "#4a1268",
+      thumb: { position: "67% 50%" },
       layers: ["/images/projects/Screenshot-2023-09-15-194947.png"],
     },
     coverImage: "/images/projects/popo-portfolio.png",
@@ -311,6 +313,7 @@ export const projects: Project[] = [
     showcase: {
       type: "print",
       color: "#14361f",
+      thumb: { position: "83% 50%" },
       layers: ["/images/projects/SARL-SAFIOR-PRODUCT-MANAGER-PREVIEW.png"],
     },
     coverImage: "/images/projects/sarl-safior-preview.png",
@@ -403,6 +406,7 @@ export const projects: Project[] = [
     showcase: {
       type: "screen",
       color: "#12395c",
+      thumb: { src: "/images/projects/Screenshot_1670418748.png", position: "50% 15%" },
       layers: ["/images/projects/Screenshot_1670418748.png"],
     },
     coverImage: "/images/projects/teaclass-portfolio.png",
@@ -476,6 +480,7 @@ export const projects: Project[] = [
     showcase: {
       type: "print",
       color: "#1f1b52",
+      thumb: { position: "36% 50%" },
     },
     coverImage: "/images/projects/notemy-portfolio.png",
     galleryImages: [
@@ -548,6 +553,7 @@ export const projects: Project[] = [
     showcase: {
       type: "print",
       color: "#0f2547",
+      thumb: { position: "66% 50%" },
       layers: ["/images/projects/noter-preview.png"],
     },
     coverImage: "/images/projects/noter-portfolio.png",
@@ -612,6 +618,7 @@ export const projects: Project[] = [
     showcase: {
       type: "print",
       color: "#0f3b39",
+      thumb: { position: "62% 50%" },
     },
     coverImage: "/images/projects/trouvex-portfolio.png",
     galleryImages: [

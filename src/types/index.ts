@@ -19,6 +19,13 @@ export interface ProjectShowcase {
   /** Sheet colour. Must stay dark enough for white text. */
   color: string;
   layers?: string[];
+  /** Framing of the small portrait thumbnail in the project wheel. */
+  thumb?: {
+    /** Defaults to the cover image. */
+    src?: string;
+    /** CSS object-position, used to frame a phone inside a wide image. */
+    position: string;
+  };
 }
 
 export interface Project {
