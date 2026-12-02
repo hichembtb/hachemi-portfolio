@@ -21,7 +21,7 @@ export const categoryVariantMap: Record<string, "cyan" | "emerald" | "violet" | 
   "Utility": "violet",
 };
 
-const defaultSheetColor = "#161b28";
+const defaultSheetColor = "#181818";
 
 const ProjectLinks: React.FC<{ project: Project }> = ({ project }) => {
   const links = [

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { projects, getProjectBySlug } from "@/data/projects";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -196,17 +197,19 @@ export default async function ProjectDetailPage({ params }: Props) {
 
           {/* Cover Visual */}
           <div className="lg:col-span-5">
-            <div className="relative aspect-video rounded-2xl overflow-hidden bg-black/40 border border-white/10 shadow-2xl">
-              <Image
-                src={project.coverImage}
-                alt={project.title}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-            </div>
+            <ViewTransition name={`cover-${project.slug}`} share="auto" default="none">
+              <div className="relative aspect-video rounded-2xl overflow-hidden bg-black/40 border border-white/10 shadow-2xl">
+                <Image
+                  src={project.coverImage}
+                  alt={project.title}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+              </div>
+            </ViewTransition>
           </div>
         </div>
 

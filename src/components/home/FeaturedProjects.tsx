@@ -3,9 +3,8 @@
 import React, { useState, useMemo } from "react";
 import { projects } from "@/data/projects";
 import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
-import { ArrowRight, Layers } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 export const FeaturedProjects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -22,29 +21,24 @@ export const FeaturedProjects: React.FC = () => {
   const hasFeatured = filteredProjects.some((p) => p.featured);
 
   return (
-    <section className="py-20 relative">
+    <section className="pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <SectionHeading
-            badge="Selected Works"
-            badgeVariant="cyan"
-            title="Featured Projects & Case Studies"
-            subtitle="Explore real-world mobile applications and enterprise platforms engineered with Flutter, Firebase, and clean architecture."
-            className="mb-0"
-          />
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6 border-t border-white/20 pt-8">
+          <h3 className="display text-2xl sm:text-3xl text-white max-w-xl">
+            Projects &amp; case studies
+          </h3>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md self-start md:self-auto">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             {categories.map((category) => (
               <button
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-200 cursor-pointer ${
+                aria-pressed={selectedCategory === category}
+                className={`border-b-2 pb-1 text-sm font-bold transition-colors cursor-pointer ${
                   selectedCategory === category
-                    ? "bg-sky-500/20 text-sky-300 border border-sky-500/30 shadow-sm"
-                    : "text-gray-400 hover:text-white hover:bg-white/5 border border-transparent"
+                    ? "border-signal text-white"
+                    : "border-transparent text-neutral-400 hover:text-white"
                 }`}
               >
                 {category}
@@ -57,14 +51,11 @@ export const FeaturedProjects: React.FC = () => {
           projects={filteredProjects}
           moreHeader={
             hasFeatured && (
-              <div className="pt-8 border-t border-white/[0.08]">
-                <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-sky-400" />
-                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                    More Projects & Applications
-                  </h3>
-                </div>
-                <p className="text-xs sm:text-sm text-gray-400 mt-1">
+              <div className="pt-8 border-t border-white/20">
+                <h3 className="display text-xl sm:text-2xl text-white">
+                  More projects &amp; applications
+                </h3>
+                <p className="text-sm text-neutral-400 mt-2">
                   Enterprise tools, academic prototypes, and open-source applications.
                 </p>
               </div>
@@ -72,16 +63,11 @@ export const FeaturedProjects: React.FC = () => {
           }
         />
 
-        {/* View All Projects Action */}
-        <div className="mt-14 text-center">
-          <Button
-            href="/projects"
-            variant="secondary"
-            size="lg"
-            icon={<ArrowRight className="w-4 h-4 text-sky-400" />}
-          >
-            Explore All Project Details
-          </Button>
+        <div className="mt-14">
+          <Link href="/projects" className="btn btn-line text-white">
+            Explore all project details
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

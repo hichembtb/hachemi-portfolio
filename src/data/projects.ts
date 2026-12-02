@@ -131,7 +131,7 @@ export const projects: Project[] = [
     ],
     showcase: {
       type: "device",
-      color: "#17131f",
+      color: "#181818",
       thumb: { src: "/images/projects/yas-home/screenshot_2.png", position: "50% 40%" },
       layers: [
         "/images/projects/yas-home/phone-responsive.png",
@@ -232,7 +232,7 @@ export const projects: Project[] = [
     ],
     showcase: {
       type: "print",
-      color: "#4a1268",
+      color: "#8f0d22",
       thumb: { position: "67% 50%" },
       layers: ["/images/projects/Screenshot-2023-09-15-194947.png"],
     },
@@ -312,7 +312,7 @@ export const projects: Project[] = [
     ],
     showcase: {
       type: "print",
-      color: "#14361f",
+      color: "#242424",
       thumb: { position: "83% 50%" },
       layers: ["/images/projects/SARL-SAFIOR-PRODUCT-MANAGER-PREVIEW.png"],
     },
@@ -405,7 +405,7 @@ export const projects: Project[] = [
     ],
     showcase: {
       type: "screen",
-      color: "#12395c",
+      color: "#5e0a17",
       thumb: { src: "/images/projects/Screenshot_1670418748.png", position: "50% 15%" },
       layers: ["/images/projects/Screenshot_1670418748.png"],
     },
@@ -479,7 +479,7 @@ export const projects: Project[] = [
     ],
     showcase: {
       type: "print",
-      color: "#1f1b52",
+      color: "#1c1c1c",
       thumb: { position: "36% 50%" },
     },
     coverImage: "/images/projects/notemy-portfolio.png",
@@ -552,7 +552,7 @@ export const projects: Project[] = [
     ],
     showcase: {
       type: "print",
-      color: "#0f2547",
+      color: "#760c1d",
       thumb: { position: "66% 50%" },
       layers: ["/images/projects/noter-preview.png"],
     },
@@ -617,7 +617,7 @@ export const projects: Project[] = [
     ],
     showcase: {
       type: "print",
-      color: "#0f3b39",
+      color: "#2c2c2c",
       thumb: { position: "62% 50%" },
     },
     coverImage: "/images/projects/trouvex-portfolio.png",
