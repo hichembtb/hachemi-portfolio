@@ -16,6 +16,7 @@ export const projects: Project[] = [
     role: "Flutter Developer",
     period: "2025 — Present",
     category: "Mobile App",
+    status: "Production / Live",
     technologies: [
       "Flutter",
       "Dart",
@@ -172,6 +173,7 @@ export const projects: Project[] = [
     role: "Lead Mobile Developer & Architect",
     period: "2023",
     category: "Mobile App",
+    status: "Client Project",
     technologies: [
       "Flutter",
       "Dart",
@@ -247,6 +249,7 @@ export const projects: Project[] = [
     role: "Mobile App Developer",
     period: "2022 - 2023",
     category: "Enterprise",
+    status: "Client Project",
     technologies: [
       "Flutter",
       "Dart",
@@ -319,6 +322,7 @@ export const projects: Project[] = [
     role: "Full-Stack Mobile Engineer",
     period: "2022",
     category: "Mobile App",
+    status: "Client Project",
     technologies: [
       "Flutter",
       "Dart",
@@ -405,6 +409,7 @@ export const projects: Project[] = [
     role: "Mobile Developer",
     period: "2022",
     category: "Open Source",
+    status: "Open Source",
     technologies: [
       "Flutter",
       "Dart",
@@ -472,6 +477,7 @@ export const projects: Project[] = [
     role: "Mobile Developer",
     period: "2022",
     category: "Open Source",
+    status: "Open Source",
     technologies: [
       "Flutter",
       "Dart",
