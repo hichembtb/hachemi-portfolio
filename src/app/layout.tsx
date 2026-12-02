@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { siteConfig } from "@/data/siteConfig";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { archivo } from "./fonts";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hachemibtb.netlify.app";
@@ -39,10 +40,10 @@ export const metadata: Metadata = {
     siteName: `${siteConfig.name} Portfolio`,
     images: [
       {
-        url: "/images/projects/popo-portfolio.png",
+        url: "/images/brand/og.png",
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} Portfolio Showcase`,
+        alt: `${siteConfig.name} — ${siteConfig.title}`,
       },
     ],
   },
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} — ${siteConfig.title}`,
     description: siteConfig.tagline,
-    images: ["/images/projects/popo-portfolio.png"],
+    images: ["/images/brand/og.png"],
   },
   robots: {
     index: true,
@@ -71,7 +72,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark scroll-smooth" data-scroll-behavior="smooth">
-      <body className="min-h-screen flex flex-col bg-[#080a0f] text-gray-100 antialiased selection:bg-sky-500/30 selection:text-white">
+      <body className={`editorial ${archivo.variable} min-h-screen flex flex-col bg-ink text-neutral-100 antialiased`}>
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

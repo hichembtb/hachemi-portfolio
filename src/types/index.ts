@@ -13,7 +13,7 @@ export interface ProjectShowcase {
   /**
    * device: transparent device cut-out, then screens behind it.
    * screen: raw phone screenshot in a bezel (the cover is not shown).
-   * print: the whole cover as a printed sheet, optionally one image behind it.
+   * print: the whole cover, straight, in an off-white mat.
    */
   type: 'device' | 'screen' | 'print';
   /** Sheet colour. Must stay dark enough for white text. */

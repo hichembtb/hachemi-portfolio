@@ -3,7 +3,7 @@ import { SkillCategory } from "@/types";
 export const skillCategories: SkillCategory[] = [
   {
     title: "Mobile Development",
-    description: "Production expertise in cross-platform mobile engineering with responsive, 60fps native performance.",
+    description: "Cross-platform mobile development with Flutter, with responsive layouts and a native feel.",
     skills: [
       { name: "Flutter", level: "Expert", highlight: true },
       { name: "Dart", level: "Expert", highlight: true },

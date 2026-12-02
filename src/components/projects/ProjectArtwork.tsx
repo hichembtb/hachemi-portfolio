@@ -16,7 +16,7 @@ const lift = `${motion} motion-safe:group-hover:-translate-y-2 motion-safe:group
 const fanLeft = `${motion} -rotate-6 motion-safe:group-hover:-rotate-9 motion-safe:group-hover:-translate-x-2 motion-safe:group-focus-within:-rotate-9 motion-safe:group-focus-within:-translate-x-2`;
 const fanRight = `${motion} rotate-6 motion-safe:group-hover:rotate-9 motion-safe:group-hover:translate-x-2 motion-safe:group-focus-within:rotate-9 motion-safe:group-focus-within:translate-x-2`;
 
-const print = "overflow-hidden rounded-xl shadow-2xl shadow-black/50";
+const print = "overflow-hidden shadow-2xl shadow-black/50";
 
 export const ProjectArtwork: React.FC<ProjectArtworkProps> = ({
   project,
@@ -71,20 +71,18 @@ export const ProjectArtwork: React.FC<ProjectArtworkProps> = ({
     );
   }
 
+  // Mounted print: the cover keeps its own colours inside an off-white mat.
   return (
-    <div className={frame}>
-      {layers[0] && (
-        <div className={`absolute left-[2%] top-[6%] w-[84%] aspect-video ${print} ${fanLeft}`}>
-          <Image src={layers[0]} alt="" fill sizes={sizes} className="object-cover" />
+    <div className={`${frame} flex items-center`}>
+      <figure className={`w-full bg-paper p-2 sm:p-3 ${lift}`}>
+        <div className="relative aspect-video">
+          <Image src={coverImage} alt={title} fill sizes={sizes} className="object-cover" />
         </div>
-      )}
-      <div
-        className={`absolute right-[2%] w-[92%] aspect-video rotate-1 ${print} ${lift} ${
-          layers[0] ? "bottom-[8%]" : "top-[13%]"
-        }`}
-      >
-        <Image src={coverImage} alt={title} fill sizes={sizes} className="object-cover" />
-      </div>
+        <figcaption className="flex justify-between gap-4 pt-2 text-xs font-bold text-ink">
+          <span>{title}</span>
+          <span className="shrink-0">{project.platforms?.join(" · ") ?? project.status}</span>
+        </figcaption>
+      </figure>
     </div>
   );
 };

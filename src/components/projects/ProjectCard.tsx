@@ -14,13 +14,6 @@ interface ProjectCardProps {
   reversed?: boolean;
 }
 
-export const categoryVariantMap: Record<string, "cyan" | "emerald" | "violet" | "amber" | "neutral"> = {
-  "Mobile App": "cyan",
-  "Enterprise": "amber",
-  "Open Source": "emerald",
-  "Utility": "violet",
-};
-
 const defaultSheetColor = "#181818";
 
 const ProjectLinks: React.FC<{ project: Project }> = ({ project }) => {
@@ -42,7 +35,7 @@ const ProjectLinks: React.FC<{ project: Project }> = ({ project }) => {
           rel="noopener noreferrer"
           aria-label={`${label} for ${project.title}`}
           title={label}
-          className="p-3 rounded-full bg-white/10 hover:bg-white hover:text-black text-white transition-colors"
+          className="p-3 bg-white/10 hover:bg-white hover:text-black text-white transition-colors"
         >
           <Icon className="w-4 h-4" />
         </a>
@@ -70,10 +63,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   return (
     <article
       style={{ backgroundColor: project.showcase?.color ?? defaultSheetColor }}
-      className={`group relative isolate flex h-full flex-col gap-6 rounded-3xl p-5 sm:p-8 text-white shadow-lg shadow-black/30 ring-1 ring-inset ring-white/10 transition-[translate,box-shadow] duration-500 ease-out hover:shadow-2xl hover:shadow-black/70 focus-within:shadow-2xl motion-safe:hover:-translate-y-2.5 motion-safe:focus-within:-translate-y-2.5 motion-safe:active:scale-[0.99] ${
+      className={`group relative isolate flex h-full flex-col gap-6 p-5 sm:p-8 text-white ring-1 ring-inset ring-white/15 transition-[translate] duration-500 ease-out motion-safe:hover:-translate-y-2.5 motion-safe:focus-within:-translate-y-2.5 motion-safe:active:scale-[0.99] ${
         sideBySide ? "lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10" : ""
       }`}
     >
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-1.5 origin-left scale-x-0 bg-signal motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-x-100 group-focus-within:scale-x-100"
+      />
+
       <div className={sideBySide ? `lg:col-span-7 ${reversed ? "lg:order-last" : ""}` : ""}>
         <ProjectArtwork
           project={project}
@@ -94,12 +92,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         </p>
 
         <h3
-          className={`font-bold tracking-tight leading-[0.95] ${
-            featured ? "text-4xl sm:text-6xl" : "text-3xl sm:text-4xl"
+          className={`display break-words ${
+            featured ? "text-3xl sm:text-5xl lg:text-4xl xl:text-5xl" : "text-2xl sm:text-3xl"
           }`}
         >
           {/* The ::after stretches this link over the whole sheet */}
-          <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 after:z-10 after:rounded-3xl">
+          <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 after:z-10">
             {project.title}
           </Link>
         </h3>

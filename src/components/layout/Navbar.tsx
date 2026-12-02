@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { archivo } from "@/app/fonts";
 import { siteConfig } from "@/data/siteConfig";
 import { GithubIcon } from "@/components/ui/Icons";
 
@@ -17,7 +16,7 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`editorial ${archivo.variable} fixed top-0 left-0 right-0 z-50 border-b border-white/20 bg-ink text-white`}
+      className="fixed top-0 left-0 right-0 z-50 border-b border-white/20 bg-ink text-white"
     >
       <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" onClick={handleClose} className="display flex items-center gap-2 text-base">

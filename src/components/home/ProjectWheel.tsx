@@ -89,14 +89,14 @@ export const ProjectWheel: React.FC = () => {
                           onMouseMove={() => setSelected(index)}
                           onFocus={() => setSelected(index)}
                           aria-current={active ? "true" : undefined}
-                          className={`pointer-events-auto flex aspect-[3/4] flex-col gap-1.5 rounded-2xl p-1.5 shadow-xl shadow-black/50 transition-[scale,filter,box-shadow] duration-300 ${
+                          className={`pointer-events-auto flex aspect-[3/4] flex-col gap-1.5 p-1.5 shadow-xl shadow-black/50 transition-[scale,filter,box-shadow] duration-300 ${
                             active
                               ? "scale-115 ring-2 ring-white shadow-2xl shadow-black/80"
                               : "brightness-[0.7] ring-1 ring-white/15"
                           }`}
                           style={{ backgroundColor: item.showcase?.color }}
                         >
-                          <span className="relative block flex-1 overflow-hidden rounded-xl">
+                          <span className="relative block flex-1 overflow-hidden">
                             <Image
                               src={thumb?.src ?? item.coverImage}
                               alt=""
@@ -143,7 +143,8 @@ export const ProjectWheel: React.FC = () => {
 
           <div className="col-span-5 space-y-5">
             <ViewTransition name={`cover-${project.slug}`} share="auto" default="none">
-            <div className="relative aspect-video overflow-hidden border border-white/15">
+            <div className="bg-paper p-2">
+            <div className="relative aspect-video overflow-hidden">
               {projects.map((item, index) => (
                 <Image
                   key={item.slug}
@@ -154,6 +155,7 @@ export const ProjectWheel: React.FC = () => {
                   className={`object-cover transition-opacity duration-300 ${index === selected ? "opacity-100" : "opacity-0"}`}
                 />
               ))}
+            </div>
             </div>
             </ViewTransition>
 

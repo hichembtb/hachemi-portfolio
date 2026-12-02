@@ -4,12 +4,11 @@ import React, { useState, useMemo } from "react";
 import { projects } from "@/data/projects";
 import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
 import Link from "next/link";
+import { CategoryFilter } from "@/components/projects/CategoryFilter";
 import { ArrowRight } from "lucide-react";
 
 export const FeaturedProjects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
-
-  const categories = ["All", "Mobile App", "Enterprise", "Open Source"];
 
   const filteredProjects = useMemo(
     () =>
@@ -28,23 +27,7 @@ export const FeaturedProjects: React.FC = () => {
             Projects &amp; case studies
           </h3>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setSelectedCategory(category)}
-                aria-pressed={selectedCategory === category}
-                className={`border-b-2 pb-1 text-sm font-bold transition-colors cursor-pointer ${
-                  selectedCategory === category
-                    ? "border-signal text-white"
-                    : "border-transparent text-neutral-400 hover:text-white"
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
+          <CategoryFilter selected={selectedCategory} onSelect={setSelectedCategory} />
         </div>
 
         <ProjectShowcase

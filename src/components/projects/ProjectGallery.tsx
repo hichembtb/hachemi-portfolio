@@ -41,7 +41,7 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({
             <button
               key={img}
               type="button"
-              className={`group relative rounded-2xl overflow-hidden bg-black/40 border border-white/[0.08] hover:border-sky-500/40 transition-colors cursor-pointer ${
+              className={`group relative overflow-hidden bg-black/40 border border-white/20 hover:border-white transition-colors cursor-pointer ${
                 isPortrait ? "aspect-[9/16]" : "aspect-video"
               } ${hasPortraits && !isPortrait ? "col-span-full" : ""}`}
               onClick={() => setSelectedImage(img)}
@@ -59,7 +59,7 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({
                 className="object-contain"
               />
 
-              <span className="absolute top-3 right-3 p-2 rounded-xl bg-black/60 text-white/80 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+              <span className="absolute top-3 right-3 p-2 bg-ink text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
                 <Maximize2 className="w-4 h-4" />
               </span>
             </button>
@@ -71,14 +71,14 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({
       {selectedImage && (
         <dialog
           ref={dialogRef}
-          className="fixed inset-0 m-0 w-full h-full max-w-none max-h-none bg-black/90 p-4"
+          className="fixed inset-0 m-0 w-full h-full max-w-none max-h-none bg-ink/95 p-4"
           aria-label={`${title} screenshot`}
           onClose={() => setSelectedImage(null)}
           onClick={close}
         >
           <button
             type="button"
-            className="absolute top-6 right-6 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+            className="absolute top-6 right-6 z-10 p-3 border border-white/40 bg-ink hover:bg-white hover:text-ink text-white transition-colors cursor-pointer"
             onClick={close}
             aria-label="Close image preview"
           >

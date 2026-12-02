@@ -131,7 +131,7 @@ export const projects: Project[] = [
     ],
     showcase: {
       type: "device",
-      color: "#181818",
+      color: "#161616",
       thumb: { src: "/images/projects/yas-home/screenshot_2.png", position: "50% 40%" },
       layers: [
         "/images/projects/yas-home/phone-responsive.png",
@@ -232,9 +232,8 @@ export const projects: Project[] = [
     ],
     showcase: {
       type: "print",
-      color: "#8f0d22",
+      color: "#202020",
       thumb: { position: "67% 50%" },
-      layers: ["/images/projects/Screenshot-2023-09-15-194947.png"],
     },
     coverImage: "/images/projects/popo-portfolio.png",
     galleryImages: [
@@ -312,9 +311,8 @@ export const projects: Project[] = [
     ],
     showcase: {
       type: "print",
-      color: "#242424",
+      color: "#161616",
       thumb: { position: "83% 50%" },
-      layers: ["/images/projects/SARL-SAFIOR-PRODUCT-MANAGER-PREVIEW.png"],
     },
     coverImage: "/images/projects/sarl-safior-preview.png",
     galleryImages: [
@@ -405,7 +403,7 @@ export const projects: Project[] = [
     ],
     showcase: {
       type: "screen",
-      color: "#5e0a17",
+      color: "#202020",
       thumb: { src: "/images/projects/Screenshot_1670418748.png", position: "50% 15%" },
       layers: ["/images/projects/Screenshot_1670418748.png"],
     },
@@ -479,7 +477,7 @@ export const projects: Project[] = [
     ],
     showcase: {
       type: "print",
-      color: "#1c1c1c",
+      color: "#161616",
       thumb: { position: "36% 50%" },
     },
     coverImage: "/images/projects/notemy-portfolio.png",
@@ -552,9 +550,8 @@ export const projects: Project[] = [
     ],
     showcase: {
       type: "print",
-      color: "#760c1d",
+      color: "#202020",
       thumb: { position: "66% 50%" },
-      layers: ["/images/projects/noter-preview.png"],
     },
     coverImage: "/images/projects/noter-portfolio.png",
     galleryImages: [
@@ -617,7 +614,7 @@ export const projects: Project[] = [
     ],
     showcase: {
       type: "print",
-      color: "#2c2c2c",
+      color: "#161616",
       thumb: { position: "62% 50%" },
     },
     coverImage: "/images/projects/trouvex-portfolio.png",

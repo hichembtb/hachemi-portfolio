@@ -1,46 +1,33 @@
 import React from "react";
-import { Badge } from "./Badge";
 
 interface SectionHeadingProps {
-  badge?: string;
-  badgeVariant?: "cyan" | "emerald" | "violet" | "amber" | "neutral";
+  /** Short label set in the left column. */
+  label?: string;
   title: string;
   subtitle?: string;
-  centered?: boolean;
   className?: string;
   as?: "h1" | "h2";
 }
 
+/** Ruled editorial heading. Takes its colour from the surrounding section. */
 export const SectionHeading: React.FC<SectionHeadingProps> = ({
-  badge,
-  badgeVariant = "cyan",
+  label,
   title,
   subtitle,
-  centered = false,
   className = "",
   as: Heading = "h2",
-}) => {
-  return (
-    <div
-      className={`mb-12 md:mb-16 ${
-        centered ? "text-center max-w-2xl mx-auto" : "max-w-3xl"
-      } ${className}`}
-    >
-      {badge && (
-        <div className={`mb-3 ${centered ? "flex justify-center" : ""}`}>
-          <Badge variant={badgeVariant} size="sm">
-            {badge}
-          </Badge>
-        </div>
-      )}
-      <Heading className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
+}) => (
+  <div className={`grid gap-3 border-t-2 border-current pt-4 mb-12 md:grid-cols-12 md:gap-8 ${className}`}>
+    <p className="text-sm font-bold md:col-span-3">{label}</p>
+    <div className="md:col-span-9">
+      <Heading className="reveal display text-[1.75rem] break-words sm:text-5xl lg:text-6xl">
         {title}
       </Heading>
       {subtitle && (
-        <p className="text-base sm:text-lg text-gray-400 leading-relaxed">
+        <p className="mt-5 max-w-2xl text-base leading-relaxed opacity-75 sm:text-lg">
           {subtitle}
         </p>
       )}
     </div>
-  );
-};
+  </div>
+);

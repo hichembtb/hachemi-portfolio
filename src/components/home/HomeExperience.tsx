@@ -2,12 +2,12 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { experienceData } from "@/data/experience";
-import { HomeSectionHeading } from "./HomeSectionHeading";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const HomeExperience: React.FC = () => (
   <section className="py-20 text-white">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <HomeSectionHeading index="03" title="Experience" />
+      <SectionHeading label="03" title="Experience" />
 
       <ol className="border-b border-white/20">
         {experienceData.map((item) => (

@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { archivo } from "@/app/fonts";
 import { siteConfig } from "@/data/siteConfig";
 import { ArrowUp, Mail, Smartphone } from "lucide-react";
 import { GithubIcon, LinkedInIcon } from "@/components/ui/Icons";
@@ -13,17 +12,17 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className={`editorial ${archivo.variable} border-t border-white/20 bg-ink`}>
+    <footer className="border-t border-white/20 bg-ink">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Brand Col */}
-          <div className="md:col-span-2 space-y-4">
+          <div className="sm:col-span-2 space-y-4">
             <Link href="/" className="display inline-flex items-center gap-3 text-white text-2xl">
               <span className="h-4 w-4 bg-signal" aria-hidden="true" />
               {siteConfig.name}
             </Link>
             <p className="text-neutral-400 text-sm max-w-md leading-relaxed">
-              Mobile Application Developer specializing in Flutter, Dart, Firebase, and cross-platform architectures. Crafting high-performance digital products for startups and enterprises.
+              Mobile Application Developer specializing in Flutter, Dart, Firebase, and cross-platform architectures. Building mobile and web products for startups and businesses.
             </p>
             <p className="border-l-4 border-signal pl-3 text-sm font-bold text-white">{siteConfig.status}</p>
           </div>
