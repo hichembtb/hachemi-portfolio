@@ -26,7 +26,7 @@ export default function AboutPage() {
     {
       title: "Predictable Reactive Architecture",
       description:
-        "Using structured state management with GetX and Clean MVVM separation, keeping business logic cleanly decoupled from UI presentation.",
+        "Using structured state management with Bloc / Cubit and Clean Architecture, keeping business logic cleanly decoupled from UI presentation.",
     },
     {
       title: "Offline-First & Cloud Sync",

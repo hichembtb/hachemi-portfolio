@@ -37,7 +37,7 @@ export default function ProjectsPage() {
             badge="Portfolio Catalog"
             badgeVariant="cyan"
             title="Projects & Applications"
-            subtitle="Explore detailed case studies of production mobile apps, enterprise suites, and open-source tools built with Flutter, Firebase, and GetX."
+            subtitle="Explore detailed case studies of production mobile apps, enterprise suites, and open-source tools built with Flutter and Firebase."
             className="mb-6"
           />
         </div>
