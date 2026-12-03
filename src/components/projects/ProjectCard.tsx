@@ -1,9 +1,12 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { Project } from "@/types";
 import { ProjectArtwork } from "@/components/projects/ProjectArtwork";
 import { ArrowUpRight, Lock } from "lucide-react";
-import { GithubIcon, GooglePlayIcon, AppleIcon, GlobeIcon } from "@/components/ui/Icons";
+import { getProjectLinks } from "@/components/projects/projectLinks";
+import { useShot } from "@/components/projects/shot/ShotProvider";
 
 interface ProjectCardProps {
   project: Project;
@@ -17,12 +20,7 @@ interface ProjectCardProps {
 const defaultSheetColor = "#181818";
 
 const ProjectLinks: React.FC<{ project: Project }> = ({ project }) => {
-  const links = [
-    { href: project.websiteUrl, label: "Official website", Icon: GlobeIcon },
-    { href: project.appStoreUrl, label: "App Store", Icon: AppleIcon },
-    { href: project.playStoreUrl, label: "Google Play", Icon: GooglePlayIcon },
-    { href: project.githubUrl, label: "GitHub", Icon: GithubIcon },
-  ].filter((link) => link.href);
+  const links = getProjectLinks(project);
 
   return (
     // Above the stretched case-study link so each icon stays clickable
@@ -55,6 +53,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   span = 5,
   reversed = false,
 }) => {
+  const shot = useShot();
   const sideBySide = featured || span === 12;
   const platforms = project.platforms?.join(" · ") ?? project.status;
   const technologyLimit = featured ? 5 : 4;
@@ -97,7 +96,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           }`}
         >
           {/* The ::after stretches this link over the whole sheet */}
-          <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 after:z-10">
+          <Link
+            href={`/projects/${project.slug}`}
+            className="after:absolute after:inset-0 after:z-10"
+            onPointerEnter={shot?.preload}
+            onFocus={shot?.preload}
+            onClick={(event) => {
+              // Modified and middle clicks keep opening the case study.
+              if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              shot?.shoot(project, event);
+            }}
+          >
             {project.title}
           </Link>
         </h3>
@@ -126,7 +135,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2">
           <span aria-hidden="true" className="inline-flex items-center gap-1.5 text-sm font-semibold">
-            View case study
+            Open project
             <ArrowUpRight className="w-4 h-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" />
           </span>
           <ProjectLinks project={project} />
