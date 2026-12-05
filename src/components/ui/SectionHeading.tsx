@@ -17,8 +17,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   className = "",
   as: Heading = "h2",
 }) => (
-  <div className={`grid gap-3 border-t-2 border-current pt-4 mb-12 md:grid-cols-12 md:gap-8 ${className}`}>
-    <p className="text-sm font-bold md:col-span-3">{label}</p>
+  <div className={`ui-heading grid gap-3 border-t-2 border-current pt-4 mb-12 md:grid-cols-12 md:gap-8 ${className}`}>
+    <p className="ui-heading-label text-sm font-bold md:col-span-3">{label}</p>
     <div className="md:col-span-9">
       <Heading className="reveal display text-[1.75rem] break-words sm:text-5xl lg:text-6xl">
         {title}

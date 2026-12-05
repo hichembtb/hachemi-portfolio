@@ -15,10 +15,10 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({ selected, onSele
         type="button"
         onClick={() => onSelect(category)}
         aria-pressed={selected === category}
-        className={`border-b-2 pb-1 text-sm font-bold transition-colors cursor-pointer ${
+        className={`ui-filter border-b-2 pb-1 text-sm font-bold transition-colors cursor-pointer ${
           selected === category
-            ? "border-signal text-white"
-            : "border-transparent text-neutral-400 hover:text-white"
+            ? "border-signal text-fg"
+            : "border-transparent text-fg-400 hover:text-fg"
         }`}
       >
         {category}

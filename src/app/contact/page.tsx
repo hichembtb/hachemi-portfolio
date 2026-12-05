@@ -18,7 +18,7 @@ export default function ContactPage() {
           label="Get In Touch"
           title="Let's build your next digital product."
           subtitle="Have a question, a project brief, or want to discuss mobile application engineering? Reach out and I'll get back to you promptly."
-          className="text-white"
+          className="text-fg"
         />
 
         <ContactForm />

@@ -5,7 +5,7 @@ import { siteConfig } from "@/data/siteConfig";
 import { GithubIcon } from "@/components/ui/Icons";
 
 export const HomeContact: React.FC = () => (
-  <section className="bg-signal py-20 text-white">
+  <section className="ui-cta bg-signal py-20 text-fg">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex gap-6 border-t-2 border-current pt-4 mb-10 text-sm font-bold">
         <span aria-hidden="true">04</span>

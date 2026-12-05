@@ -2,8 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { siteConfig } from "@/data/siteConfig";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { archivo } from "./fonts";
+import { Companion } from "@/components/companion/Companion";
+import { ThemeScript } from "@/themes/ThemeScript";
+import { defaultTheme } from "@/themes/config";
+import { archivo, bricolage, dmSans } from "./fonts";
 import "./globals.css";
+import "@/themes/playful.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hachemibtb.netlify.app";
 
@@ -71,11 +75,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth" data-scroll-behavior="smooth">
-      <body className={`editorial ${archivo.variable} min-h-screen flex flex-col bg-ink text-neutral-100 antialiased`}>
+    // The theme script edits data-theme before React hydrates.
+    <html
+      lang="en"
+      className="dark scroll-smooth"
+      data-scroll-behavior="smooth"
+      data-theme={defaultTheme}
+      suppressHydrationWarning
+    >
+      <head>
+        <ThemeScript />
+      </head>
+      <body className={`editorial ${archivo.variable} ${bricolage.variable} ${dmSans.variable} min-h-screen flex flex-col bg-canvas text-fg-100 antialiased`}>
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <Companion />
       </body>
     </html>
   );

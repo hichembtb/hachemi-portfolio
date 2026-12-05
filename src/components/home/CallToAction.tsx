@@ -6,7 +6,7 @@ import { GithubIcon } from "@/components/ui/Icons";
 
 export const CallToAction: React.FC = () => {
   return (
-    <section className="bg-signal py-20 text-white">
+    <section className="ui-cta bg-signal py-20 text-fg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <p className="border-t-2 border-current pt-4 text-sm font-bold">Have a project in mind?</p>
 
@@ -23,7 +23,7 @@ export const CallToAction: React.FC = () => {
             <Button
               href="/contact"
               variant="secondary"
-              className="!border-ink bg-ink hover:bg-white"
+              className="!border-ink bg-canvas hover:bg-fg"
               icon={<ArrowRight className="w-4 h-4" />}
             >
               Start a Conversation

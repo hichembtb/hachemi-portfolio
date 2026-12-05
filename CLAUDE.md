@@ -9,6 +9,7 @@ Personal developer portfolio: projects, professional experience, skills and cont
 - Tailwind CSS v4, configured in CSS (`src/app/globals.css`); there is no `tailwind.config`.
 - Icons: `lucide-react` and `src/components/ui/Icons.tsx`.
 - `framer-motion` is installed but not imported anywhere; motion is Tailwind/CSS.
+- `three` is used only by the companion, through a dynamic import.
 - Static-first: no API routes or server runtime logic.
 - Deployed on Netlify (no `netlify.toml`). The README's Vercel section is outdated.
 - Contact form uses Netlify Forms: fields in `src/components/contact/ContactForm.tsx` must match `public/__forms.html`.
@@ -28,7 +29,9 @@ Personal developer portfolio: projects, professional experience, skills and cont
 - No new dependencies unless necessary.
 
 ## Frontend
-- Keep the visual identity (dark only, English only): existing typography, spacing, colors and patterns.
+- Two visitor-selectable themes, English only. Editorial (default; black, white, red) and Playful (neo-brutalist). Keep each one's identity, and check both after a visual change.
+- Themes: registry in `src/themes/config.ts`; `data-theme` on `<html>`. Use the semantic colours (`fg`, `canvas`, `ink`, `paper`, `signal`), never `white` or `neutral-*`. Theme-specific styling goes in the theme's stylesheet (`src/themes/playful.css`) through `ui-*` hook classes, not in component conditionals.
+- Playful's 3D companion (`src/components/companion/`, Three.js) loads only in that theme.
 - Responsive on desktop, tablet and mobile. Preserve accessibility.
 - No unnecessary animations or effects.
 

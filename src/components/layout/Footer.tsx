@@ -12,32 +12,32 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="border-t border-white/20 bg-ink">
+    <footer className="ui-footer border-t border-fg/20 bg-canvas">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Brand Col */}
           <div className="sm:col-span-2 space-y-4">
-            <Link href="/" className="display inline-flex items-center gap-3 text-white text-2xl">
+            <Link href="/" className="display inline-flex items-center gap-3 text-fg text-2xl">
               <span className="h-4 w-4 bg-signal" aria-hidden="true" />
               {siteConfig.name}
             </Link>
-            <p className="text-neutral-400 text-sm max-w-md leading-relaxed">
+            <p className="text-fg-400 text-sm max-w-md leading-relaxed">
               Mobile Application Developer specializing in Flutter, Dart, Firebase, and cross-platform architectures. Building mobile and web products for startups and businesses.
             </p>
-            <p className="border-l-4 border-signal pl-3 text-sm font-bold text-white">{siteConfig.status}</p>
+            <p className="border-l-4 border-signal pl-3 text-sm font-bold text-fg">{siteConfig.status}</p>
           </div>
 
           {/* Navigation Links */}
           <div className="space-y-3">
-            <h3 className="text-white text-sm font-bold">
+            <h3 className="text-fg text-sm font-bold">
               Navigation
             </h3>
-            <ul className="space-y-2 text-sm text-neutral-400">
+            <ul className="space-y-2 text-sm text-fg-400">
               {siteConfig.navItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="hover:text-white transition-colors inline-block"
+                    className="hover:text-fg transition-colors inline-block"
                   >
                     {item.label}
                   </Link>
@@ -48,16 +48,16 @@ export const Footer: React.FC = () => {
 
           {/* Connect Links */}
           <div className="space-y-3">
-            <h3 className="text-white text-sm font-bold">
+            <h3 className="text-fg text-sm font-bold">
               Connect & Social
             </h3>
-            <ul className="space-y-2.5 text-sm text-neutral-400">
+            <ul className="space-y-2.5 text-sm text-fg-400">
               <li>
                 <a
                   href={siteConfig.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-fg transition-colors"
                 >
                   <GithubIcon className="w-4 h-4" />
                   <span>GitHub (@hichembtb)</span>
@@ -68,7 +68,7 @@ export const Footer: React.FC = () => {
                   href={siteConfig.links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-fg transition-colors"
                 >
                   <LinkedInIcon className="w-4 h-4" />
                   <span>LinkedIn (/in/hachemi-boutalbi)</span>
@@ -79,7 +79,7 @@ export const Footer: React.FC = () => {
                   href={siteConfig.links.playStore}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-fg transition-colors"
                 >
                   <Smartphone className="w-4 h-4" />
                   <span>Google Play Developer</span>
@@ -88,7 +88,7 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-fg transition-colors"
                 >
                   <Mail className="w-4 h-4" />
                   <span>Get in Touch</span>
@@ -99,15 +99,15 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-neutral-400">
+        <div className="pt-8 border-t border-fg/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-fg-400">
             © {new Date().getFullYear()} {siteConfig.name} ({siteConfig.handle}). All rights reserved.
           </p>
 
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 text-xs text-neutral-400 hover:text-white transition-colors px-3 py-2 border border-white/30 hover:bg-white hover:text-ink cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs text-fg-400 hover:text-fg transition-colors px-3 py-2 border border-fg/30 hover:bg-fg hover:text-canvas cursor-pointer"
             aria-label="Scroll to top of page"
           >
             <span>Back to top</span>

@@ -4,9 +4,14 @@ import React, { createContext, useCallback, useContext, useMemo, useRef, useStat
 import { useRouter } from "next/navigation";
 import { Project } from "@/types";
 import type { Shot } from "./ShotStage";
+import { currentTheme } from "@/themes/store";
+import { signalCompanion } from "@/components/companion/events";
 
 // The overlay is only downloaded once a visitor shows interest in a card.
 const loadStage = () => import("./ShotStage");
+// Only themes that reveal with the shot download its effects.
+const loadPlayer = async () =>
+  currentTheme().projectReveal === "shot" ? (await import("./timeline")).playShot : null;
 
 let shotsFired = 0;
 
@@ -27,7 +32,7 @@ export const ShotProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const api = useMemo<ShotApi>(
     () => ({
-      preload: () => void loadStage().catch(() => {}),
+      preload: () => void Promise.all([loadStage(), loadPlayer()]).catch(() => {}),
       shoot: (project, event) => {
         const trigger = event.currentTarget;
         const card = trigger.closest("article");
@@ -40,8 +45,10 @@ export const ShotProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // detail is 0 for keyboard activation, which has no pointer position
         const aim = event.detail === 0 ? null : { x: event.clientX, y: event.clientY };
 
-        loadStage().then(
-          ({ default: Stage }) => {
+        signalCompanion({ look: card, mood: "happy", ms: 1400, say: "Good pick!" });
+
+        Promise.all([loadStage(), loadPlayer()]).then(
+          ([{ default: Stage }, play]) => {
             if (!card.isConnected) {
               busy.current = false;
               return;
@@ -50,7 +57,7 @@ export const ShotProvider: React.FC<{ children: React.ReactNode }> = ({ children
             // it before the history entry records the position Back returns to.
             if (!aim) card.scrollIntoView({ block: "nearest", behavior: "instant" });
             window.history.pushState({ shot: project.slug }, "");
-            setActive({ Stage, project, card, trigger, aim, pace: shotsFired++ ? 0.6 : 1 });
+            setActive({ Stage, project, card, trigger, aim, play, pace: shotsFired++ ? 0.6 : 1 });
           },
           () => router.push(`/projects/${project.slug}`),
         );
