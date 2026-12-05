@@ -16,7 +16,7 @@ const lift = `${motion} motion-safe:group-hover:-translate-y-2 motion-safe:group
 const fanLeft = `${motion} -rotate-6 motion-safe:group-hover:-rotate-9 motion-safe:group-hover:-translate-x-2 motion-safe:group-focus-within:-rotate-9 motion-safe:group-focus-within:-translate-x-2`;
 const fanRight = `${motion} rotate-6 motion-safe:group-hover:rotate-9 motion-safe:group-hover:translate-x-2 motion-safe:group-focus-within:rotate-9 motion-safe:group-focus-within:translate-x-2`;
 
-const print = "overflow-hidden shadow-2xl shadow-black/50";
+const print = "ui-print overflow-hidden shadow-2xl shadow-black/50";
 
 export const ProjectArtwork: React.FC<ProjectArtworkProps> = ({
   project,
@@ -59,9 +59,9 @@ export const ProjectArtwork: React.FC<ProjectArtworkProps> = ({
   if (showcase?.type === "screen") {
     return (
       <div className={frame}>
-        <div className="absolute inset-y-[6%] left-1/2 aspect-square -translate-x-1/2 rounded-full bg-white/10" />
+        <div className="absolute inset-y-[6%] left-1/2 aspect-square -translate-x-1/2 rounded-full bg-fg/10" />
         <div className={`absolute inset-x-0 -top-[8%] bottom-0 flex justify-center ${lift}`}>
-          <div className="relative h-full aspect-[1104/1980] -rotate-3 rounded-[2rem] border border-white/20 bg-black shadow-2xl shadow-black/60">
+          <div className="relative h-full aspect-[1104/1980] -rotate-3 rounded-[2rem] border border-fg/20 bg-black shadow-2xl shadow-black/60">
             <div className="absolute inset-1.5 overflow-hidden rounded-[1.6rem]">
               <Image src={layers[0]} alt={`${title} login screen`} fill sizes="(max-width: 768px) 50vw, 260px" className="object-cover" />
             </div>
@@ -74,7 +74,7 @@ export const ProjectArtwork: React.FC<ProjectArtworkProps> = ({
   // Mounted print: the cover keeps its own colours inside an off-white mat.
   return (
     <div className={`${frame} flex items-center`}>
-      <figure className={`w-full bg-paper p-2 sm:p-3 ${lift}`}>
+      <figure className={`ui-frame w-full bg-paper p-2 sm:p-3 ${lift}`}>
         <div className="relative aspect-video">
           <Image src={coverImage} alt={title} fill sizes={sizes} className="object-cover" />
         </div>

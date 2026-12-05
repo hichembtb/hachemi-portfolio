@@ -37,13 +37,13 @@ export default function ProjectsPage() {
           label="Portfolio Catalog"
           title="Projects & Applications"
           subtitle="Explore detailed case studies of production mobile apps, enterprise suites, and open-source tools built with Flutter and Firebase."
-          className="text-white"
+          className="text-fg"
         />
 
         {/* Search & Filter Bar */}
-        <div className="mb-10 flex flex-col gap-6 border-b border-white/20 pb-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mb-10 flex flex-col gap-6 border-b border-fg/20 pb-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1 lg:max-w-xl">
-            <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <Search className="w-4 h-4 text-fg-400 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
             <input
               type="text"
               value={searchQuery}
@@ -58,13 +58,13 @@ export default function ProjectsPage() {
         </div>
 
         {/* Results Count */}
-        <div className="flex items-center justify-between text-sm text-neutral-400 mb-6 tabular-nums">
+        <div className="flex items-center justify-between text-sm text-fg-400 mb-6 tabular-nums">
           <span aria-live="polite">Showing {filteredProjects.length} of {projects.length} projects</span>
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              className="link-rule font-bold text-white cursor-pointer"
+              className="link-rule font-bold text-fg cursor-pointer"
             >
               Clear search
             </button>
@@ -77,18 +77,18 @@ export default function ProjectsPage() {
             projects={filteredProjects}
             featuredHeader={
               isDefaultView && (
-                <h2 className="display text-xl sm:text-2xl text-white">
+                <h2 className="display text-xl sm:text-2xl text-fg">
                   Featured Work &amp; Flagship Projects
                 </h2>
               )
             }
             moreHeader={
               isDefaultView && (
-                <div className="space-y-2 pt-10 border-t border-white/20">
-                  <h2 className="display text-xl sm:text-2xl text-white">
+                <div className="space-y-2 pt-10 border-t border-fg/20">
+                  <h2 className="display text-xl sm:text-2xl text-fg">
                     More Projects &amp; Applications
                   </h2>
-                  <p className="text-sm text-neutral-400">
+                  <p className="text-sm text-fg-400">
                     Enterprise tools, client accounting suites, and open-source applications.
                   </p>
                 </div>
@@ -96,9 +96,9 @@ export default function ProjectsPage() {
             }
           />
         ) : (
-          <div className="border-y border-white/20 py-16">
-            <h2 className="display text-xl text-white mb-3">No matching projects found</h2>
-            <p className="text-sm text-neutral-400 mb-6">
+          <div className="border-y border-fg/20 py-16">
+            <h2 className="display text-xl text-fg mb-3">No matching projects found</h2>
+            <p className="text-sm text-fg-400 mb-6">
               Try adjusting your search query or selecting &quot;All&quot; categories.
             </p>
             <button

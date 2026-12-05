@@ -12,7 +12,7 @@ export default function HomePage() {
     <div>
       <Hero />
       <StatsOverview />
-      <div className="max-w-7xl mx-auto px-4 pt-20 text-white sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 pt-20 text-fg sm:px-6 lg:px-8">
         <SectionHeading label="01" title="Selected work" />
       </div>
       <ProjectWheel />

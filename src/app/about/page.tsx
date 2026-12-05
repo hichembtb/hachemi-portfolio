@@ -52,13 +52,13 @@ export default function AboutPage() {
           label="About Me"
           title="Building mobile apps with Flutter."
           subtitle="I'm Hachemi Boutalbi, a Mobile Application Developer crafting cross-platform experiences for mobile and web."
-          className="text-white"
+          className="text-fg"
         />
 
         {/* Story Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
-          <div className="lg:col-span-7 space-y-6 text-neutral-300 leading-relaxed text-base">
-            <p className="text-lg text-white font-medium">
+          <div className="lg:col-span-7 space-y-6 text-fg-300 leading-relaxed text-base">
+            <p className="text-lg text-fg font-medium">
               Hello! I&apos;m Hachemi Boutalbi (known online as{" "}
               <span className="font-bold underline decoration-signal decoration-2 underline-offset-4">hechcode</span> /{" "}
               <span className="font-bold underline decoration-signal decoration-2 underline-offset-4">@hichembtb</span>).
@@ -67,7 +67,7 @@ export default function AboutPage() {
               My software development journey is centered around turning complex real-world requirements into intuitive mobile and web tools.
             </p>
             <p>
-              Over the past years, I have actively worked on production mobile engineering—including taking over and leading the mobile apps for <strong className="text-white">YasHome</strong> (available on the App Store and Google Play via Signature Consulting), developing consumer platforms like <strong className="text-white">POPO Grocery Delivery</strong>, and engineering enterprise management suites like <strong className="text-white">Product Manager for SARL SAFIOR</strong>.
+              Over the past years, I have actively worked on production mobile engineering—including taking over and leading the mobile apps for <strong className="text-fg">YasHome</strong> (available on the App Store and Google Play via Signature Consulting), developing consumer platforms like <strong className="text-fg">POPO Grocery Delivery</strong>, and engineering enterprise management suites like <strong className="text-fg">Product Manager for SARL SAFIOR</strong>.
             </p>
             <p>
               I care about clear architecture, predictable state handling (BLoC / Cubit / GetX), and considered UI interactions.
@@ -91,13 +91,13 @@ export default function AboutPage() {
           </div>
 
           {/* Quick snapshot */}
-          <div className="lg:col-span-5">
-            <h2 className="display mb-4 text-xl text-white">Quick Snapshot</h2>
-            <dl className="border-t border-white text-sm">
+          <div className="ui-panel lg:col-span-5">
+            <h2 className="display mb-4 text-xl text-fg">Quick Snapshot</h2>
+            <dl className="border-t border-fg text-sm">
               {snapshot.map(([term, value]) => (
-                <div key={term} className="flex justify-between gap-4 border-b border-white/20 py-3.5">
-                  <dt className="text-neutral-400">{term}</dt>
-                  <dd className="text-right font-bold text-white">{value}</dd>
+                <div key={term} className="flex justify-between gap-4 border-b border-fg/20 py-3.5">
+                  <dt className="text-fg-400">{term}</dt>
+                  <dd className="text-right font-bold text-fg">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -106,18 +106,18 @@ export default function AboutPage() {
 
         {/* Engineering Principles */}
         <div className="mb-20">
-          <h2 className="reveal display mb-8 border-t-2 border-white pt-4 text-2xl text-white sm:text-3xl">
+          <h2 className="ui-subheading reveal display mb-8 border-t-2 border-fg pt-4 text-2xl text-fg sm:text-3xl">
             Development Philosophy &amp; Core Principles
           </h2>
 
           <ol className="grid grid-cols-1 gap-x-8 md:grid-cols-2">
             {principles.map((principle, idx) => (
-              <li key={principle.title} className="border-t border-white/20 py-6">
-                <span className="text-sm font-bold tabular-nums text-neutral-400" aria-hidden="true">
+              <li key={principle.title} className="ui-tile border-t border-fg/20 py-6">
+                <span className="text-sm font-bold tabular-nums text-fg-400" aria-hidden="true">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-3 text-lg font-black text-white">{principle.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-300">{principle.description}</p>
+                <h3 className="mt-3 text-lg font-black text-fg">{principle.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-fg-300">{principle.description}</p>
               </li>
             ))}
           </ol>

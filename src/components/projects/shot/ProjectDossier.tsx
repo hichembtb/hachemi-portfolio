@@ -16,7 +16,7 @@ interface ProjectDossierProps {
   onClose: () => void;
 }
 
-const heading = "border-t-2 border-white pt-4 pb-3 text-sm font-black text-white";
+const heading = "ui-subheading border-t-2 border-fg pt-4 pb-3 text-sm font-black text-fg";
 
 export const ProjectDossier: React.FC<ProjectDossierProps> = ({ project, titleId, onClose }) => {
   const [sound, setSound] = useState(isSoundOn);
@@ -31,9 +31,9 @@ export const ProjectDossier: React.FC<ProjectDossierProps> = ({ project, titleId
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
-      <div data-shot-rise className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b-2 border-white bg-ink py-3">
-        <p className="text-sm text-white/70">
+    <div className="ui-dossier mx-auto max-w-5xl px-4 pb-16 sm:px-6">
+      <div data-shot-rise className="ui-dossier-bar sticky top-0 z-10 flex items-center justify-between gap-4 border-b-2 border-fg bg-canvas py-3">
+        <p className="text-sm text-fg/70">
           {project.category} · {project.platforms?.join(" · ") ?? project.status} · {project.period}
         </p>
         <div className="flex shrink-0 gap-2">
@@ -43,7 +43,7 @@ export const ProjectDossier: React.FC<ProjectDossierProps> = ({ project, titleId
             aria-pressed={sound}
             aria-label="Shot sound effects"
             title={sound ? "Sound on" : "Sound off"}
-            className="cursor-pointer border border-white/40 p-3 transition-colors hover:bg-white hover:text-ink"
+            className="ui-sound cursor-pointer border border-fg/40 p-3 transition-colors hover:bg-fg hover:text-canvas"
           >
             {sound ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
           </button>
@@ -61,7 +61,7 @@ export const ProjectDossier: React.FC<ProjectDossierProps> = ({ project, titleId
               {project.title}
             </h2>
           </div>
-          <p data-shot-rise className="max-w-3xl leading-relaxed text-white/85">
+          <p data-shot-rise className="max-w-3xl leading-relaxed text-fg/85">
             {project.description}
           </p>
         </div>
@@ -93,9 +93,9 @@ export const ProjectDossier: React.FC<ProjectDossierProps> = ({ project, titleId
               My role: {project.role}
               {project.company && ` at ${project.company}`}
             </h3>
-            <ul className="text-sm leading-relaxed text-neutral-300">
+            <ul className="text-sm leading-relaxed text-fg-300">
               {scope.map((item) => (
-                <li key={item} className="border-b border-white/20 py-3">{item}</li>
+                <li key={item} className="border-b border-fg/20 py-3">{item}</li>
               ))}
             </ul>
           </section>
@@ -118,14 +118,14 @@ export const ProjectDossier: React.FC<ProjectDossierProps> = ({ project, titleId
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 border-b border-white/20 px-2 py-3.5 text-sm font-bold transition-colors hover:bg-white hover:text-ink"
+                  className="flex items-center gap-3 border-b border-fg/20 px-2 py-3.5 text-sm font-bold transition-colors hover:bg-fg hover:text-canvas"
                 >
                   <Icon className="h-4 w-4" />
                   {label}
                 </a>
               ))}
               {links.length === 0 && (
-                <p className="text-sm text-neutral-400">
+                <p className="text-sm text-fg-400">
                   {project.isPrivate ? "Private client project" : "No public links"}
                 </p>
               )}

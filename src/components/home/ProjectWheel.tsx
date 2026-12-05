@@ -43,13 +43,13 @@ export const ProjectWheel: React.FC = () => {
   };
 
   return (
-    <section className="hidden lg:block pb-20" aria-labelledby="project-wheel-title">
+    <section className="ui-wheel hidden lg:block pb-20" aria-labelledby="project-wheel-title">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-baseline justify-between gap-6 mb-8">
-          <h3 id="project-wheel-title" className="text-sm font-bold text-white">
+          <h3 id="project-wheel-title" className="text-sm font-bold text-fg">
             Project wheel
           </h3>
-          <a href="#gallery" className="link-rule text-sm text-neutral-400 hover:text-white">
+          <a href="#gallery" className="link-rule text-sm text-fg-400 hover:text-fg">
             Skip to the gallery
           </a>
         </div>
@@ -58,7 +58,7 @@ export const ProjectWheel: React.FC = () => {
           <div className="col-span-7" onKeyDown={handleKeyDown}>
             <div className="@container relative mx-auto aspect-square w-full max-w-[min(700px,calc(100svh-7rem))]">
               {/* Orbit line and the marker for the wheel position */}
-              <div className="absolute inset-[19%] rounded-full border border-white/10" />
+              <div className="absolute inset-[19%] rounded-full border border-fg/10" />
               <div className="absolute left-1/2 top-0 -translate-x-1/2 border-x-[7px] border-t-[10px] border-x-transparent border-t-signal" />
 
               <ul>
@@ -89,12 +89,13 @@ export const ProjectWheel: React.FC = () => {
                           onMouseMove={() => setSelected(index)}
                           onFocus={() => setSelected(index)}
                           aria-current={active ? "true" : undefined}
-                          className={`pointer-events-auto flex aspect-[3/4] flex-col gap-1.5 p-1.5 shadow-xl shadow-black/50 transition-[scale,filter,box-shadow] duration-300 ${
+                          data-companion-look
+                          className={`ui-wheel-card pointer-events-auto flex aspect-[3/4] flex-col gap-1.5 bg-(--sheet) p-1.5 shadow-xl shadow-black/50 transition-[scale,filter,box-shadow] duration-300 ${
                             active
-                              ? "scale-115 ring-2 ring-white shadow-2xl shadow-black/80"
-                              : "brightness-[0.7] ring-1 ring-white/15"
+                              ? "scale-115 ring-2 ring-fg shadow-2xl shadow-black/80"
+                              : "brightness-[0.7] ring-1 ring-fg/15"
                           }`}
-                          style={{ backgroundColor: item.showcase?.color }}
+                          style={{ "--sheet": item.showcase?.color } as React.CSSProperties}
                         >
                           <span className="relative block flex-1 overflow-hidden">
                             <Image
@@ -106,7 +107,7 @@ export const ProjectWheel: React.FC = () => {
                               style={{ objectPosition: thumb?.position }}
                             />
                           </span>
-                          <span className="line-clamp-1 px-1 pb-0.5 text-center text-xs font-semibold text-white">
+                          <span className="ui-wheel-caption line-clamp-1 px-1 pb-0.5 text-center text-xs font-semibold text-fg">
                             {item.title}
                           </span>
                         </Link>
@@ -117,8 +118,8 @@ export const ProjectWheel: React.FC = () => {
               </ul>
 
               {/* Hub */}
-              <div className="absolute inset-[35%] rounded-full border border-white/15">
-                <svg viewBox="0 0 100 100" className="absolute inset-0 text-white/40" aria-hidden="true">
+              <div className="ui-wheel-hub absolute inset-[35%] rounded-full border border-fg/15">
+                <svg viewBox="0 0 100 100" className="absolute inset-0 text-fg/40" aria-hidden="true">
                   <path id="wheel-lettering" fill="none" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0" />
                   <text fill="currentColor" fontSize="5.5" letterSpacing="2.2">
                     <textPath href="#wheel-lettering" textLength="255">
@@ -127,13 +128,13 @@ export const ProjectWheel: React.FC = () => {
                   </text>
                 </svg>
                 <div className="absolute inset-0 flex items-center justify-center gap-2">
-                  <button type="button" onClick={() => move(-1)} aria-label="Previous project" className="p-2.5 border border-white/30 hover:border-signal hover:bg-signal text-white transition-colors cursor-pointer">
+                  <button type="button" onClick={() => move(-1)} aria-label="Previous project" className="ui-icon-button p-2.5 border border-fg/30 hover:border-signal hover:bg-signal text-fg transition-colors cursor-pointer">
                     <ChevronLeft className="w-4 h-4" />
                   </button>
-                  <span className="min-w-10 text-center text-sm tabular-nums text-white">
+                  <span className="min-w-10 text-center text-sm tabular-nums text-fg">
                     {selected + 1} / {count}
                   </span>
-                  <button type="button" onClick={() => move(1)} aria-label="Next project" className="p-2.5 border border-white/30 hover:border-signal hover:bg-signal text-white transition-colors cursor-pointer">
+                  <button type="button" onClick={() => move(1)} aria-label="Next project" className="ui-icon-button p-2.5 border border-fg/30 hover:border-signal hover:bg-signal text-fg transition-colors cursor-pointer">
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -143,7 +144,7 @@ export const ProjectWheel: React.FC = () => {
 
           <div className="col-span-5 space-y-5">
             <ViewTransition name={`cover-${project.slug}`} share="auto" default="none">
-            <div className="bg-paper p-2">
+            <div className="ui-frame bg-paper p-2">
             <div className="relative aspect-video overflow-hidden">
               {projects.map((item, index) => (
                 <Image
@@ -160,11 +161,11 @@ export const ProjectWheel: React.FC = () => {
             </ViewTransition>
 
             <div className="min-h-44 space-y-3" aria-live="polite">
-              <p className="text-sm text-neutral-400">
+              <p className="text-sm text-fg-400">
                 {project.category} · {project.platforms?.join(" · ") ?? project.status}
               </p>
-              <h4 className="display text-3xl text-white">{project.title}</h4>
-              <p className="text-base leading-relaxed text-neutral-300">{project.tagline}</p>
+              <h4 className="display text-3xl text-fg">{project.title}</h4>
+              <p className="text-base leading-relaxed text-fg-300">{project.tagline}</p>
             </div>
 
             <Link href={`/projects/${project.slug}`} className="btn btn-signal">

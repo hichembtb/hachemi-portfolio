@@ -33,13 +33,13 @@ const ProjectLinks: React.FC<{ project: Project }> = ({ project }) => {
           rel="noopener noreferrer"
           aria-label={`${label} for ${project.title}`}
           title={label}
-          className="p-3 bg-white/10 hover:bg-white hover:text-black text-white transition-colors"
+          className="ui-icon-button p-3 bg-fg/10 hover:bg-fg hover:text-canvas text-fg transition-colors"
         >
           <Icon className="w-4 h-4" />
         </a>
       ))}
       {project.isPrivate && links.length === 0 && (
-        <span title="Private client project" className="p-3 text-white/70">
+        <span title="Private client project" className="p-3 text-fg/70">
           <Lock className="w-4 h-4" />
         </span>
       )}
@@ -61,8 +61,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
   return (
     <article
-      style={{ backgroundColor: project.showcase?.color ?? defaultSheetColor }}
-      className={`group relative isolate flex h-full flex-col gap-6 p-5 sm:p-8 text-white ring-1 ring-inset ring-white/15 transition-[translate] duration-500 ease-out motion-safe:hover:-translate-y-2.5 motion-safe:focus-within:-translate-y-2.5 motion-safe:active:scale-[0.99] ${
+      style={{ "--sheet": project.showcase?.color ?? defaultSheetColor } as React.CSSProperties}
+      data-companion-look
+      className={`ui-card group relative isolate flex bg-(--sheet) h-full flex-col gap-6 p-5 sm:p-8 text-fg ring-1 ring-inset ring-fg/15 transition-[translate] duration-500 ease-out motion-safe:hover:-translate-y-2.5 motion-safe:focus-within:-translate-y-2.5 motion-safe:active:scale-[0.99] ${
         sideBySide ? "lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10" : ""
       }`}
     >
@@ -71,7 +72,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         className="absolute inset-x-0 bottom-0 h-1.5 origin-left scale-x-0 bg-signal motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-x-100 group-focus-within:scale-x-100"
       />
 
-      <div className={sideBySide ? `lg:col-span-7 ${reversed ? "lg:order-last" : ""}` : ""}>
+      <div className={`ui-card-art ${sideBySide ? `lg:col-span-7 ${reversed ? "lg:order-last" : ""}` : ""}`}>
         <ProjectArtwork
           project={project}
           className={!featured && span !== 5 ? "lg:aspect-[16/10]" : ""}
@@ -84,7 +85,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       </div>
 
       <div className={`flex flex-1 flex-col gap-4 ${sideBySide ? "lg:col-span-5" : ""}`}>
-        <p className="text-sm text-white/70">
+        <p className="text-sm text-fg/70">
           {featured && "Featured · "}
           {project.category}
           {platforms !== project.category && ` · ${platforms}`}
@@ -111,24 +112,24 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </Link>
         </h3>
 
-        <p className="text-sm sm:text-base leading-relaxed text-white/85">
+        <p className="text-sm sm:text-base leading-relaxed text-fg/85">
           {featured ? project.description : project.tagline}
         </p>
 
         {featured && project.highlights && (
-          <ul className="space-y-2 border-t border-white/15 pt-4 text-sm text-white/80">
+          <ul className="space-y-2 border-t border-fg/15 pt-4 text-sm text-fg/80">
             {project.highlights.slice(0, 3).map((highlight) => (
               <li key={highlight}>{highlight}</li>
             ))}
           </ul>
         )}
 
-        <p className="text-xs text-white/65">
+        <p className="text-xs text-fg/65">
           {project.period} · {project.role}
           {project.company && ` · ${project.company}`}
         </p>
 
-        <p className="text-xs text-white/80">
+        <p className="text-xs text-fg/80">
           {project.technologies.slice(0, technologyLimit).join(" / ")}
           {hiddenTechnologies > 0 && ` / +${hiddenTechnologies} more`}
         </p>

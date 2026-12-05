@@ -22,8 +22,8 @@ export const FeaturedProjects: React.FC = () => {
   return (
     <section className="pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6 border-t border-white/20 pt-8">
-          <h3 className="display text-2xl sm:text-3xl text-white max-w-xl">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6 border-t border-fg/20 pt-8">
+          <h3 className="display text-2xl sm:text-3xl text-fg max-w-xl">
             Projects &amp; case studies
           </h3>
 
@@ -34,11 +34,11 @@ export const FeaturedProjects: React.FC = () => {
           projects={filteredProjects}
           moreHeader={
             hasFeatured && (
-              <div className="pt-8 border-t border-white/20">
-                <h3 className="display text-xl sm:text-2xl text-white">
+              <div className="pt-8 border-t border-fg/20">
+                <h3 className="display text-xl sm:text-2xl text-fg">
                   More projects &amp; applications
                 </h3>
-                <p className="text-sm text-neutral-400 mt-2">
+                <p className="text-sm text-fg-400 mt-2">
                   Enterprise tools, academic prototypes, and open-source applications.
                 </p>
               </div>
@@ -47,7 +47,7 @@ export const FeaturedProjects: React.FC = () => {
         />
 
         <div className="mt-14">
-          <Link href="/projects" className="btn btn-line text-white">
+          <Link href="/projects" className="btn btn-line text-fg">
             Explore all project details
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>

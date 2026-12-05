@@ -7,7 +7,7 @@ interface BadgeProps {
 
 export const Badge: React.FC<BadgeProps> = ({ children, className = "" }) => (
   <span
-    className={`inline-flex items-center gap-1.5 border border-current/40 px-2.5 py-1 text-xs font-bold ${className}`}
+    className={`ui-chip inline-flex items-center gap-1.5 border border-current/40 px-2.5 py-1 text-xs font-bold ${className}`}
   >
     {children}
   </span>

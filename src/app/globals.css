@@ -5,6 +5,15 @@
   --color-ink: #0a0a0a;
   --color-paper: #f2f0ec;
   --color-signal: #e10b2a;
+
+  /* Semantic colours. Themes in src/themes override these. */
+  --color-fg: #fff;
+  --color-fg-100: oklch(97% 0 none);
+  --color-fg-200: oklch(92.2% 0 none);
+  --color-fg-300: oklch(87% 0 none);
+  --color-fg-400: oklch(70.8% 0 none);
+  --color-canvas: #0a0a0a;
+  --color-ink-muted: oklch(43.9% 0 none);
 }
 
 body {
@@ -113,6 +122,16 @@ body {
       animation-range: entry 0% entry 100%;
     }
   }
+}
+
+/* Circular wipe used only while switching theme. */
+html[data-switching]::view-transition-old(root) { animation: none; }
+html[data-switching]::view-transition-new(root) {
+  animation: theme-wipe 0.55s ease-in-out;
+}
+@keyframes theme-wipe {
+  from { clip-path: circle(0 at var(--wipe-x) var(--wipe-y)); }
+  to { clip-path: circle(150% at var(--wipe-x) var(--wipe-y)); }
 }
 
 @keyframes rise { from { translate: 0 105%; } }

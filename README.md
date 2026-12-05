@@ -22,6 +22,8 @@
 
 ## Features
 
+- **Two themes**, chosen from the navigation and remembered: Editorial (default) and Playful, a neo-brutalist look.
+- **3D companion** in the Playful theme that follows the cursor, with reduced-motion and no-WebGL fallbacks.
 - **Responsive layout** for desktop, tablet and mobile.
 - **Circular project wheel** on large screens, turned with buttons or arrow keys.
 - **Project gallery** with category filters, plus text search on the Projects page.
@@ -48,7 +50,8 @@ Each case study states the role and scope.
 | UI | React 19 |
 | Language | TypeScript |
 | Styling | Tailwind CSS v4, configured in CSS |
-| Typography | Archivo, via `next/font` |
+| Typography | Archivo; Bricolage Grotesque and DM Sans (Playful), via `next/font` |
+| 3D | Three.js, loaded only in the Playful theme |
 | Icons | Lucide React and custom SVG icons |
 | Hosting | Netlify |
 

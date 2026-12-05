@@ -74,16 +74,16 @@ export default async function ProjectDetailPage({ params }: Props) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back Link */}
         <div className="mb-8">
-          <Link href="/projects" className="link-rule inline-flex items-center gap-2 text-sm font-bold text-white">
+          <Link href="/projects" className="link-rule inline-flex items-center gap-2 text-sm font-bold text-fg">
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Back to all projects</span>
           </Link>
         </div>
 
         {/* Project Hero */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-16 border-t-2 border-white pt-8">
+        <div className="ui-case-hero grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-16 border-t-2 border-fg pt-8">
           <div className="lg:col-span-7 space-y-5">
-            <div className="flex flex-wrap items-center gap-2 text-white">
+            <div className="flex flex-wrap items-center gap-2 text-fg">
               <Badge>{project.category}</Badge>
               {project.company && (
                 <Badge>
@@ -102,16 +102,16 @@ export default async function ProjectDetailPage({ params }: Props) {
               )}
             </div>
 
-            <h1 className="display text-[1.75rem] break-words text-white sm:text-5xl">
+            <h1 className="display text-[1.75rem] break-words text-fg sm:text-5xl">
               {project.title}
             </h1>
 
-            <p className="text-lg sm:text-xl text-neutral-300 leading-relaxed">
+            <p className="text-lg sm:text-xl text-fg-300 leading-relaxed">
               {project.tagline}
             </p>
 
             {/* Metadata Bar */}
-            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-y border-white/20 py-4">
+            <dl className="ui-meta grid grid-cols-2 sm:grid-cols-4 gap-4 border-y border-fg/20 py-4">
               {[
                 ["Role", project.role],
                 ["Timeline", project.period],
@@ -119,8 +119,8 @@ export default async function ProjectDetailPage({ params }: Props) {
                 ["Status", project.status],
               ].map(([term, value]) => (
                 <div key={term}>
-                  <dt className="text-xs text-neutral-400">{term}</dt>
-                  <dd className="text-sm font-bold text-white mt-1">{value}</dd>
+                  <dt className="text-xs text-fg-400">{term}</dt>
+                  <dd className="text-sm font-bold text-fg mt-1">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -173,7 +173,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             </div>
 
             {project.isPrivate && !project.githubUrl?.includes("/") && (
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-fg-400">
                 Note: Commercial enterprise/production application; proprietary source repository is protected.
               </p>
             )}
@@ -182,7 +182,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           {/* Cover Visual */}
           <div className="lg:col-span-5">
             <ViewTransition name={`cover-${project.slug}`} share="auto" default="none">
-              <div className="bg-paper p-2">
+              <div className="ui-frame bg-paper p-2">
                 <div className="relative aspect-video overflow-hidden">
                 <Image
                   src={project.coverImage}
@@ -204,8 +204,8 @@ export default async function ProjectDetailPage({ params }: Props) {
           <div className="lg:col-span-8 space-y-14">
             {/* Overview & Context */}
             <div className="space-y-4">
-              <h2 className="display text-xl sm:text-2xl text-white border-t-2 border-white pt-4">Project Overview &amp; My Role</h2>
-              <div className="space-y-4 text-neutral-300 leading-relaxed text-base">
+              <h2 className="ui-subheading display text-xl sm:text-2xl text-fg border-t-2 border-fg pt-4">Project Overview &amp; My Role</h2>
+              <div className="space-y-4 text-fg-300 leading-relaxed text-base">
                 {project.fullDescription.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
@@ -215,10 +215,10 @@ export default async function ProjectDetailPage({ params }: Props) {
             {/* Role & Scope Highlights */}
             {project.roleScope && (
               <div className="space-y-4">
-                <h2 className="display text-xl sm:text-2xl text-white border-t-2 border-white pt-4">Key Responsibilities &amp; Scope of Work</h2>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 text-sm text-neutral-300">
+                <h2 className="ui-subheading display text-xl sm:text-2xl text-fg border-t-2 border-fg pt-4">Key Responsibilities &amp; Scope of Work</h2>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 text-sm text-fg-300">
                   {project.roleScope.map((scope) => (
-                    <li key={scope} className="border-b border-white/20 py-3">{scope}</li>
+                    <li key={scope} className="ui-row border-b border-fg/20 py-3">{scope}</li>
                   ))}
                 </ul>
               </div>
@@ -227,26 +227,26 @@ export default async function ProjectDetailPage({ params }: Props) {
             {/* Major Contributions Deep Dive (e.g. YasHome Publishing, Maps, Compare) */}
             {project.majorContributions && project.majorContributions.length > 0 && (
               <div className="space-y-6">
-                <h2 className="display text-xl sm:text-2xl text-white border-t-2 border-white pt-4">Major Architectural &amp; UI/UX Contributions</h2>
+                <h2 className="ui-subheading display text-xl sm:text-2xl text-fg border-t-2 border-fg pt-4">Major Architectural &amp; UI/UX Contributions</h2>
 
                 {project.majorContributions.map((contrib, idx) => (
-                  <article key={contrib.title} className="space-y-4 border-b border-white/20 pb-8">
+                  <article key={contrib.title} className="ui-panel space-y-4 border-b border-fg/20 pb-8">
                     <div>
-                      <p className="text-xs font-bold text-neutral-400">Contribution 0{idx + 1}</p>
-                      <h3 className="text-xl font-black text-white mt-1">{contrib.title}</h3>
-                      <p className="text-sm font-bold text-neutral-300 mt-1">{contrib.subtitle}</p>
+                      <p className="text-xs font-bold text-fg-400">Contribution 0{idx + 1}</p>
+                      <h3 className="text-xl font-black text-fg mt-1">{contrib.title}</h3>
+                      <p className="text-sm font-bold text-fg-300 mt-1">{contrib.subtitle}</p>
                     </div>
 
-                    <p className="text-sm text-neutral-300 leading-relaxed">{contrib.description}</p>
+                    <p className="text-sm text-fg-300 leading-relaxed">{contrib.description}</p>
 
                     {/* Visual Flow Steps (e.g. Property Publishing Step Wizard) */}
                     {contrib.steps && contrib.steps.length > 0 && (
                       <div className="pt-2">
-                        <p className="text-xs text-neutral-400 mb-2.5">Visual Publishing Pipeline:</p>
-                        <ol className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-white/20 border border-white/20">
+                        <p className="text-xs text-fg-400 mb-2.5">Visual Publishing Pipeline:</p>
+                        <ol className="ui-steps grid grid-cols-2 sm:grid-cols-3 gap-px bg-fg/20 border border-fg/20">
                           {contrib.steps.map((step, sIdx) => (
-                            <li key={step} className="bg-ink p-3 text-sm font-bold text-white">
-                              <span className="mb-1 block text-xs tabular-nums text-neutral-400" aria-hidden="true">
+                            <li key={step} className="ui-step bg-canvas p-3 text-sm font-bold text-fg">
+                              <span className="mb-1 block text-xs tabular-nums text-fg-400" aria-hidden="true">
                                 {sIdx + 1}
                               </span>
                               {step}
@@ -258,7 +258,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
                     {/* Highlights checklist */}
                     {contrib.highlights && (
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 pt-2 text-sm text-neutral-400">
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 pt-2 text-sm text-fg-400">
                         {contrib.highlights.map((h) => (
                           <li key={h} className="flex gap-3">
                             <span className="mt-2.5 h-px w-4 shrink-0 bg-current" aria-hidden="true" />
@@ -274,13 +274,13 @@ export default async function ProjectDetailPage({ params }: Props) {
 
             {/* Core Features */}
             <div className="space-y-4">
-              <h2 className="display text-xl sm:text-2xl text-white border-t-2 border-white pt-4">Application Features &amp; Capabilities</h2>
+              <h2 className="ui-subheading display text-xl sm:text-2xl text-fg border-t-2 border-fg pt-4">Application Features &amp; Capabilities</h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
                 {project.features.map((feature) => (
-                  <div key={feature.title} className="border-b border-white/20 py-4 space-y-2">
-                    <h3 className="text-base font-black text-white">{feature.title}</h3>
-                    <p className="text-sm text-neutral-300 leading-relaxed">{feature.description}</p>
+                  <div key={feature.title} className="ui-tile border-b border-fg/20 py-4 space-y-2">
+                    <h3 className="text-base font-black text-fg">{feature.title}</h3>
+                    <p className="text-sm text-fg-300 leading-relaxed">{feature.description}</p>
                   </div>
                 ))}
               </div>
@@ -294,10 +294,10 @@ export default async function ProjectDetailPage({ params }: Props) {
                   ["Teacher Features", project.teacherFeatures] as const,
                 ].map(([title, items]) => (
                   <div key={title}>
-                    <h3 className="border-b border-white pb-3 text-lg font-black text-white">{title}</h3>
-                    <ul className="text-sm text-neutral-300">
+                    <h3 className="border-b border-fg pb-3 text-lg font-black text-fg">{title}</h3>
+                    <ul className="text-sm text-fg-300">
                       {items.map((item) => (
-                        <li key={item} className="border-b border-white/20 py-2.5">{item}</li>
+                        <li key={item} className="border-b border-fg/20 py-2.5">{item}</li>
                       ))}
                     </ul>
                   </div>
@@ -308,11 +308,11 @@ export default async function ProjectDetailPage({ params }: Props) {
             {/* Screenshots Gallery */}
             {project.galleryImages && project.galleryImages.length > 0 && (
               <div className="space-y-6">
-                <div className="border-t-2 border-white pt-4">
-                  <h2 className="display text-xl sm:text-2xl text-white">
+                <div className="border-t-2 border-fg pt-4">
+                  <h2 className="display text-xl sm:text-2xl text-fg">
                     Mobile Interface &amp; Screenshot Gallery
                   </h2>
-                  <p className="text-sm text-neutral-400 mt-2">
+                  <p className="text-sm text-fg-400 mt-2">
                     {project.galleryImages.length} Screenshots
                   </p>
                 </div>
@@ -326,13 +326,13 @@ export default async function ProjectDetailPage({ params }: Props) {
           </div>
 
           {/* Sidebar Info */}
-          <div className="lg:col-span-4 space-y-10">
+          <div className="ui-sidebar lg:col-span-4 space-y-10">
             {/* Tech Stack */}
             <div>
-              <h2 className="border-t-2 border-white pt-4 pb-3 text-sm font-black text-white">
+              <h2 className="ui-subheading border-t-2 border-fg pt-4 pb-3 text-sm font-black text-fg">
                 Mobile Technology Stack
               </h2>
-              <ul className="flex flex-wrap gap-2 text-white">
+              <ul className="flex flex-wrap gap-2 text-fg">
                 {project.technologies.map((tech) => (
                   <li key={tech}><Badge>{tech}</Badge></li>
                 ))}
@@ -342,12 +342,12 @@ export default async function ProjectDetailPage({ params }: Props) {
             {/* Architecture Highlights */}
             {project.architecture && (
               <div>
-                <h2 className="border-t-2 border-white pt-4 pb-2 text-sm font-black text-white">
+                <h2 className="ui-subheading border-t-2 border-fg pt-4 pb-2 text-sm font-black text-fg">
                   Architecture &amp; Tools
                 </h2>
-                <ul className="text-sm text-neutral-300">
+                <ul className="text-sm text-fg-300">
                   {project.architecture.map((arch) => (
-                    <li key={arch} className="border-b border-white/20 py-2.5">{arch}</li>
+                    <li key={arch} className="border-b border-fg/20 py-2.5">{arch}</li>
                   ))}
                 </ul>
               </div>
@@ -356,14 +356,14 @@ export default async function ProjectDetailPage({ params }: Props) {
             {/* Project Specifications */}
             {project.stats && (
               <div>
-                <h2 className="border-t-2 border-white pt-4 pb-2 text-sm font-black text-white">
+                <h2 className="ui-subheading border-t-2 border-fg pt-4 pb-2 text-sm font-black text-fg">
                   Specifications
                 </h2>
                 <dl>
                   {project.stats.map((stat) => (
-                    <div key={stat.label} className="flex justify-between gap-4 border-b border-white/20 py-2.5 text-sm">
-                      <dt className="text-neutral-400">{stat.label}</dt>
-                      <dd className="text-right font-bold text-white">{stat.value}</dd>
+                    <div key={stat.label} className="flex justify-between gap-4 border-b border-fg/20 py-2.5 text-sm">
+                      <dt className="text-fg-400">{stat.label}</dt>
+                      <dd className="text-right font-bold text-fg">{stat.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -373,7 +373,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             {/* Official Store Links */}
             {(project.appStoreUrl || project.playStoreUrl || project.websiteUrl) && (
               <div>
-                <h2 className="border-t-2 border-white pt-4 pb-2 text-sm font-black text-white">
+                <h2 className="ui-subheading border-t-2 border-fg pt-4 pb-2 text-sm font-black text-fg">
                   Verified Official Links
                 </h2>
                 {[
@@ -387,7 +387,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between border-b border-white/20 px-2 py-3.5 text-sm font-bold text-white transition-colors hover:bg-white hover:text-ink"
+                      className="flex items-center justify-between border-b border-fg/20 px-2 py-3.5 text-sm font-bold text-fg transition-colors hover:bg-fg hover:text-canvas"
                     >
                       <span className="flex items-center gap-3">
                         <Icon className="w-4 h-4" />
@@ -403,17 +403,17 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
 
         {/* Next Project Footer Switcher */}
-        <div className="mt-20 border-t-2 border-white">
+        <div className="ui-next mt-20 border-t-2 border-fg">
           <Link
             href={`/projects/${nextProject.slug}`}
-            className="group flex items-center justify-between gap-4 border-b border-white/20 py-8 px-2 text-white transition-colors hover:bg-signal sm:px-4"
+            className="group flex items-center justify-between gap-4 border-b border-fg/20 py-8 px-2 text-fg transition-colors hover:bg-signal sm:px-4"
           >
             <span className="min-w-0">
               <span className="block text-sm font-bold">Next Project</span>
               <span className="display mt-2 block text-2xl break-words sm:text-4xl">
                 {nextProject.title}
               </span>
-              <span className="mt-2 block text-sm text-neutral-300 group-hover:text-white">
+              <span className="mt-2 block text-sm text-fg-300 group-hover:text-fg">
                 {nextProject.tagline}
               </span>
             </span>

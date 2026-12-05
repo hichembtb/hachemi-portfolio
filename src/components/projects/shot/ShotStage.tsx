@@ -4,7 +4,7 @@ import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "reac
 import { createPortal } from "react-dom";
 import { Project } from "@/types";
 import { ProjectDossier } from "./ProjectDossier";
-import { playShot } from "./timeline";
+import type { playShot } from "./timeline";
 
 export interface Shot {
   project: Project;
@@ -12,6 +12,8 @@ export interface Shot {
   trigger: HTMLElement;
   aim: { x: number; y: number } | null;
   pace: number;
+  /** The shot sequence, or null to open the dossier with a plain CSS transition. */
+  play: typeof playShot | null;
 }
 
 interface ShotStageProps extends Shot {
@@ -22,8 +24,8 @@ interface ShotStageProps extends Shot {
 const SKIP_GRACE_MS = 350;
 const layer = "absolute inset-0";
 
-export default function ShotStage({ project, card, trigger, aim, pace, onDone }: ShotStageProps) {
-  const [firing, setFiring] = useState(true);
+export default function ShotStage({ project, card, trigger, aim, pace, play, onDone }: ShotStageProps) {
+  const [firing, setFiring] = useState(play !== null);
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const dim = useRef<HTMLDivElement>(null);
@@ -57,11 +59,11 @@ export default function ShotStage({ project, card, trigger, aim, pace, onDone }:
       setFiring(false);
     };
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!play || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       finishWithoutEffects();
     } else {
       try {
-        run.current = playShot({
+        run.current = play({
           card,
           aim,
           pace,
@@ -97,7 +99,7 @@ export default function ShotStage({ project, card, trigger, aim, pace, onDone }:
       root.style.scrollbarGutter = scrollbarGutter;
       if (trigger.isConnected) trigger.focus({ preventScroll: true });
     };
-  }, [card, trigger, aim, pace]);
+  }, [card, trigger, aim, pace, play]);
 
   useEffect(() => {
     const width = window.innerWidth;
@@ -142,7 +144,8 @@ export default function ShotStage({ project, card, trigger, aim, pace, onDone }:
     <dialog
       ref={dialog}
       aria-labelledby={titleId}
-      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-white backdrop:bg-transparent"
+      data-reveal={play ? "shot" : "pop"}
+      className="ui-shot-dialog fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-fg backdrop:bg-transparent"
       onPointerDown={skip}
       onKeyDown={(event) => {
         if (isNested(event.target)) return;
@@ -167,11 +170,11 @@ export default function ShotStage({ project, card, trigger, aim, pace, onDone }:
         if (event.target === dialog.current && !dialog.current.open) close();
       }}
     >
-      <div ref={dim} className={`${layer} bg-ink`} />
+      <div ref={dim} className={`ui-dim ${layer} bg-canvas`} />
       <p
         ref={ghost}
         aria-hidden="true"
-        className={`${layer} display pointer-events-none flex items-center justify-center text-center text-[clamp(3.5rem,14vw,14rem)] break-words text-signal opacity-0`}
+        className={`ui-ghost ${layer} display pointer-events-none flex items-center justify-center text-center text-[clamp(3.5rem,14vw,14rem)] break-words text-signal opacity-0`}
       >
         {project.title}
       </p>
@@ -184,13 +187,13 @@ export default function ShotStage({ project, card, trigger, aim, pace, onDone }:
       <div
         ref={dossier}
         tabIndex={-1}
-        className={`${layer} overflow-y-auto overscroll-contain outline-none ${firing ? "pointer-events-none" : ""}`}
+        className={`ui-dossier-scroll ${layer} overflow-y-auto overscroll-contain outline-none ${firing ? "pointer-events-none" : ""}`}
       >
         <ProjectDossier project={project} titleId={titleId} onClose={close} />
       </div>
       <div ref={flyers} aria-hidden="true" className={`${layer} pointer-events-none`} />
       {firing && (
-        <p aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-3 text-center text-xs text-white/60">
+        <p aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-3 text-center text-xs text-fg/60">
           Click or press any key to skip
         </p>
       )}
